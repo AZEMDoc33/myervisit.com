@@ -512,16 +512,16 @@
       </a>
 
       <a href="/ed-metrics/2026/october" class="month-card live">
-        <div class="new-badge">NEW</div>
         <div class="month-emoji" aria-hidden="true">🎃</div>
         <div class="month-name">October</div>
         <div class="month-tag tag-live">Published</div>
       </a>
 
-      <a href="/ed-metrics/2026/november" class="month-card coming-soon" tabindex="-1" aria-disabled="true">
+      <a href="/ed-metrics/2026/november" class="month-card live">
+        <div class="new-badge">NEW</div>
         <div class="month-emoji" aria-hidden="true">🍁</div>
         <div class="month-name">November</div>
-        <div class="month-tag tag-soon">Coming Soon</div>
+        <div class="month-tag tag-live">Published</div>
       </a>
 
       <a href="/ed-metrics/2026/december" class="month-card coming-soon" tabindex="-1" aria-disabled="true">
@@ -538,10 +538,10 @@
     <div class="ticker-col">
       <div class="ticker-section">
         <div class="ticker-label-top">2026 Year-to-Date</div>
-        <div class="ticker-number" id="tickerNum">43,884</div>
+        <div class="ticker-number" id="tickerNum">48,657</div>
         <div class="ticker-text">
           <div class="ticker-label-bottom">Sophias Served <br>at BGMC ED</div>
-          <div class="ticker-sub">Total patient visits · Through October 2026</div>
+          <div class="ticker-sub">Total patient visits · Through November 2026</div>
         </div>
         <div class="ticker-divider"></div>
         <div class="ticker-months">
@@ -555,6 +555,7 @@
           <div class="ticker-month-pill"><span>🌻 Aug</span><span>4,558</span></div>
           <div class="ticker-month-pill"><span>🍂 Sep</span><span>4,392</span></div>
           <div class="ticker-month-pill"><span>🎃 Oct</span><span>4,638</span></div>
+          <div class="ticker-month-pill"><span>🍁 Nov</span><span>4,773</span></div>
         </div>
       </div>
     </div><!-- /.ticker-col -->
@@ -572,7 +573,7 @@
 // Digits roll inside fixed-size windows using transforms only, so the page never shifts.
 // Monthly update: change TARGET (and the static number + month pills in the HTML above).
 (function() {
-  const TARGET = 43884;
+  const TARGET = 48657;
   const el = document.getElementById('tickerNum');
   if (!el) return;
   const text = TARGET.toLocaleString('en-US');
