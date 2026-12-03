@@ -391,9 +391,9 @@ html, body { overflow-x: hidden; max-width: 100%; }
     </div>
     <div class="chart-card chart-card-pph">
       <div class="chart-title">Patients per Hour by Provider — November 2026 &nbsp;·&nbsp; Goal: ≥1.85 pt/hr</div>
-      <div class="chart-subtitle">⬛ ≥1.88 pt/hr (⭐) &nbsp;·&nbsp; 🔷 &lt;1.88 pt/hr &nbsp;·&nbsp; Sorted highest → lowest &nbsp;·&nbsp; Dashed = dept cohort avg (1.88 pt/hr)</div>
+      <div class="chart-subtitle">⬛ ≥1.70 pt/hr (⭐) &nbsp;·&nbsp; 🔷 &lt;1.70 pt/hr &nbsp;·&nbsp; Sorted highest → lowest &nbsp;·&nbsp; Dashed = dept cohort avg (1.88 pt/hr)</div>
       <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
-        <span style="background:rgba(36,59,85,0.08);color:#243b55;font-size:11px;font-weight:700;padding:4px 12px;border-radius:999px;border:1px solid rgba(36,59,85,0.15);">📊 Dept Cohort Avg: 1.88 pt/hr &nbsp;·&nbsp; ⭐ = ≥1.88 pt/hr</span>
+        <span style="background:rgba(36,59,85,0.08);color:#243b55;font-size:11px;font-weight:700;padding:4px 12px;border-radius:999px;border:1px solid rgba(36,59,85,0.15);">📊 Dept Cohort Avg: 1.88 pt/hr &nbsp;·&nbsp; ⭐ = ≥1.70 pt/hr</span>
       </div>
       <div class="chart-scroll-outer"><div class="chart-container" style="height:756px"><canvas id="providerPPHChart"></canvas></div></div>
       <div style="font-size:11px;color:var(--text-light);margin-top:10px;">† November individual Pt/Hr is computed directly from Excel encounter volume (LWOT excluded) ÷ provider worked hours from the November TeamHealth schedule stats (physicians) and the November APC schedule stats. Providers must work at least 11 scheduled hours (two or more ED shifts) in the month to appear on this chart, except providers who qualify for the Discharge LOS chart below (15+ discharges); everyone's hours and patients still count in the department totals. IR training shifts are not ED clinical time and are excluded from both the individual chart and the department Pt/Hr and aPPH totals.</div>
@@ -402,8 +402,8 @@ html, body { overflow-x: hidden; max-width: 100%; }
     <div class="mobile-leader" id="mobilePPH">
       <div class="chart-title">Patients per Hour — Ranked Best → Lowest</div>
       <div class="ml-legend">
-        <span><span class="ml-dot" style="background:rgba(36,59,85,0.88);"></span> ⭐ ≥1.88 pt/hr</span>
-        <span><span class="ml-dot" style="background:rgba(100,130,170,0.5);"></span> &lt;1.88 pt/hr</span>
+        <span><span class="ml-dot" style="background:rgba(36,59,85,0.88);"></span> ⭐ ≥1.70 pt/hr</span>
+        <span><span class="ml-dot" style="background:rgba(100,130,170,0.5);"></span> &lt;1.70 pt/hr</span>
       </div>
       <div id="mobilePPHRows"></div>
     </div>
@@ -789,10 +789,10 @@ new Chart(document.getElementById('esi2D2DChart'),{
 
 // ── PPH CHART ──
 // sorted lowest → highest for horizontal bar (displays highest at top)
-const pphNames=["SIX S","SUTHERLAND K","BOOTY N","DWIGGINS C","FAKLER R","LOMBARDI K","STOWERS R","BERMAN D","BOESCH D","MCCULLOUGH D","ARMENTA K","FIGUEROA A","SUTTON R","JIMENEZ A","PAVLUE B","ANDONYAN A ⭐","CUMMINS E ⭐","ANDES J ⭐","MCKELVY A ⭐","HAPEMAN B ⭐","RIGBY D ⭐","MCDOWELL M ⭐","HAMBLIN L ⭐","WALLBRECHT J ⭐","HUNTER J ⭐","WINTER A ⭐","EGBERT J ⭐","WRIGHT E ⭐"];
+const pphNames=["SIX S", "SUTHERLAND K", "BOOTY N", "DWIGGINS C", "FAKLER R", "LOMBARDI K", "STOWERS R", "BERMAN D ⭐", "BOESCH D ⭐", "MCCULLOUGH D ⭐", "ARMENTA K ⭐", "FIGUEROA A ⭐", "SUTTON R ⭐", "JIMENEZ A ⭐", "PAVLUE B ⭐", "ANDONYAN A ⭐", "CUMMINS E ⭐", "ANDES J ⭐", "MCKELVY A ⭐", "HAPEMAN B ⭐", "RIGBY D ⭐", "MCDOWELL M ⭐", "HAMBLIN L ⭐", "WALLBRECHT J ⭐", "HUNTER J ⭐", "WINTER A ⭐", "EGBERT J ⭐", "WRIGHT E ⭐"];
 const pphVals=[0.85,1.44,1.57,1.60,1.61,1.66,1.67,1.71,1.71,1.72,1.74,1.75,1.80,1.81,1.82,1.88,1.89,1.91,1.91,1.97,2.03,2.04,2.06,2.06,2.07,2.30,2.32,2.75];
 const DEPT_AVG=1.88;
-const PPH_STAR=1.88;
+const PPH_STAR=1.70;
 const pphBg=pphVals.map(v=>v>=PPH_STAR?'rgba(36,59,85,0.88)':'rgba(100,130,170,0.38)');
 const pphBdr=pphVals.map(v=>v>=PPH_STAR?'rgba(36,59,85,1)':'rgba(100,130,170,0.6)');
 const pphGoalPlugin={id:'pphGoalLines',afterDraw(chart){

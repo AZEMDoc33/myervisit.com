@@ -387,9 +387,9 @@ html, body { overflow-x: hidden; max-width: 100%; }
     </div>
     <div class="chart-card chart-card-pph">
       <div class="chart-title">Patients per Hour by Provider — July 2026 &nbsp;·&nbsp; Goal: ≥1.85 pt/hr</div>
-      <div class="chart-subtitle">⬛ ≥1.88 pt/hr (⭐) &nbsp;·&nbsp; 🔷 &lt;1.88 pt/hr &nbsp;·&nbsp; Sorted highest → lowest &nbsp;·&nbsp; Dashed = dept cohort avg (1.95 pt/hr)</div>
+      <div class="chart-subtitle">⬛ ≥1.70 pt/hr (⭐) &nbsp;·&nbsp; 🔷 &lt;1.70 pt/hr &nbsp;·&nbsp; Sorted highest → lowest &nbsp;·&nbsp; Dashed = dept cohort avg (1.95 pt/hr)</div>
       <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
-        <span style="background:rgba(36,59,85,0.08);color:#243b55;font-size:11px;font-weight:700;padding:4px 12px;border-radius:999px;border:1px solid rgba(36,59,85,0.15);">📊 Dept Cohort Avg: 1.95 pt/hr &nbsp;·&nbsp; ⭐ = ≥1.88 pt/hr</span>
+        <span style="background:rgba(36,59,85,0.08);color:#243b55;font-size:11px;font-weight:700;padding:4px 12px;border-radius:999px;border:1px solid rgba(36,59,85,0.15);">📊 Dept Cohort Avg: 1.95 pt/hr &nbsp;·&nbsp; ⭐ = ≥1.70 pt/hr</span>
       </div>
       <div class="chart-scroll-outer"><div class="chart-container" style="height:650px"><canvas id="providerPPHChart"></canvas></div></div>
       <div style="font-size:11px;color:var(--text-light);margin-top:10px;">† July individual Pt/Hr is computed directly from Excel encounter volume ÷ provider work hours (no TeamHealth screenshot was provided this month).</div>
@@ -398,8 +398,8 @@ html, body { overflow-x: hidden; max-width: 100%; }
     <div class="mobile-leader" id="mobilePPH">
       <div class="chart-title">Patients per Hour — Ranked Best → Lowest</div>
       <div class="ml-legend">
-        <span><span class="ml-dot" style="background:rgba(36,59,85,0.88);"></span> ⭐ ≥1.88 pt/hr</span>
-        <span><span class="ml-dot" style="background:rgba(100,130,170,0.5);"></span> &lt;1.88 pt/hr</span>
+        <span><span class="ml-dot" style="background:rgba(36,59,85,0.88);"></span> ⭐ ≥1.70 pt/hr</span>
+        <span><span class="ml-dot" style="background:rgba(100,130,170,0.5);"></span> &lt;1.70 pt/hr</span>
       </div>
       <div id="mobilePPHRows"></div>
     </div>
@@ -765,10 +765,10 @@ new Chart(document.getElementById('esi2D2DChart'),{
 
 // ── PPH CHART ──
 // sorted lowest → highest for horizontal bar (displays highest at top)
-const pphNames=["WEIDENBACH K","MCKELVY A","PAVLUE B","FAKLER R","LOMBARDI K","FIGUEROA A","JIMENEZ A","MCCULLOUGH D","ANDES J","RIGBY D ⭐","BOESCH D ⭐","HUNTER J ⭐","HAMBLIN L ⭐","WALLBRECHT J ⭐","HAPEMAN B ⭐","MCDOWELL M ⭐","BERMAN D ⭐","CUMMINS E ⭐","EGBERT J ⭐","CLARK J ⭐","BATIZY L ⭐","WINTER A ⭐","BUNKER C ⭐","WRIGHT E ⭐"];
+const pphNames=["WEIDENBACH K", "MCKELVY A", "PAVLUE B", "FAKLER R ⭐", "LOMBARDI K ⭐", "FIGUEROA A ⭐", "JIMENEZ A ⭐", "MCCULLOUGH D ⭐", "ANDES J ⭐", "RIGBY D ⭐", "BOESCH D ⭐", "HUNTER J ⭐", "HAMBLIN L ⭐", "WALLBRECHT J ⭐", "HAPEMAN B ⭐", "MCDOWELL M ⭐", "BERMAN D ⭐", "CUMMINS E ⭐", "EGBERT J ⭐", "CLARK J ⭐", "BATIZY L ⭐", "WINTER A ⭐", "BUNKER C ⭐", "WRIGHT E ⭐"];
 const pphVals=[1.63,1.67,1.67,1.70,1.73,1.78,1.79,1.80,1.86,1.89,1.90,1.92,1.97,1.97,1.98,2.02,2.03,2.03,2.11,2.13,2.17,2.21,2.25,2.58];
 const DEPT_AVG=1.95;
-const PPH_STAR=1.88;
+const PPH_STAR=1.70;
 const pphBg=pphVals.map(v=>v>=PPH_STAR?'rgba(36,59,85,0.88)':'rgba(100,130,170,0.38)');
 const pphBdr=pphVals.map(v=>v>=PPH_STAR?'rgba(36,59,85,1)':'rgba(100,130,170,0.6)');
 const pphGoalPlugin={id:'pphGoalLines',afterDraw(chart){

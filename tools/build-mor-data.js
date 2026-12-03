@@ -49,7 +49,7 @@ for (const [slug, label, short, emoji] of MONTHS) {
   out.order.push(slug);
   out.months[slug] = {
     label, short, emoji,
-    deptPph: num(s, 'DEPT_AVG'), pphStar: num(s, 'PPH_STAR') || 1.88, losStar: num(s, 'LOS_STAR') || 200,
+    deptPph: num(s, 'DEPT_AVG'), pphStar: num(s, 'PPH_STAR') || 1.70, losStar: num(s, 'LOS_STAR') || 200,
     losStat: /Mean Discharge LOS by Provider/.test(s) ? 'mean' : 'median',
     kpi: k, pph, los
   };

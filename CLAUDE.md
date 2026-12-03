@@ -359,8 +359,8 @@ aPPH   = Eligible Volume ÷ (MD Hours + 0.5 × APC Hours)
 | LWOT by hour | `rgba(159,122,234,0.75)` purple | `rgba(107,70,193,1)` |
 | Provider LOS (≤240 min ⭐) | `rgba(45,106,79,0.82)` dark green | `rgba(27,76,56,1)` |
 | Provider LOS (>240 min) | `rgba(45,106,79,0.35)` light green | `rgba(45,106,79,0.6)` |
-| PPH (≥1.88 pt/hr ⭐) | `rgba(36,59,85,0.88)` dark navy | `rgba(36,59,85,1)` |
-| PPH (<1.88 pt/hr) | `rgba(100,130,170,0.38)` light navy | `rgba(100,130,170,0.6)` |
+| PPH (≥1.70 pt/hr ⭐) | `rgba(36,59,85,0.88)` dark navy | `rgba(36,59,85,1)` |
+| PPH (<1.70 pt/hr) | `rgba(100,130,170,0.38)` light navy | `rgba(100,130,170,0.6)` |
 | ESI 2 D2D (within 25 min) | `rgba(90,143,160,0.7)` | `rgba(42,100,120,0.9)` |
 | ESI 2 D2D (above 25 min) | `rgba(192,57,43,0.75)` red | `rgba(155,44,44,1)` |
 
@@ -374,16 +374,16 @@ Fonts: Nunito (body) + Playfair Display (title)
 
 - **Data source:** TeamHealth screenshot — always ask for this separately from the Excel file
 - **Sort order:** **Highest → lowest** (best provider at TOP of chart)
-- **Star threshold `PPH_STAR = 1.88`:** Providers at or above 1.88 get ⭐ appended directly to their name in the y-axis label (e.g., `"WRIGHT E ⭐"`)
-- **Below 1.88:** Name only, no emoji, no negative indicators
-- **Colors:** Dark navy (`rgba(36,59,85,0.88)`) for ≥1.88 · Light navy (`rgba(100,130,170,0.38)`) for <1.88
+- **Star threshold `PPH_STAR = 1.70`:** Providers at or above 1.70 get ⭐ appended directly to their name in the y-axis label (e.g., `"WRIGHT E ⭐"`)
+- **Below 1.70:** Name only, no emoji, no negative indicators
+- **Colors:** Dark navy (`rgba(36,59,85,0.88)`) for ≥1.70 · Light navy (`rgba(100,130,170,0.38)`) for <1.70
 - **Reference line:** Dept cohort avg ONLY — **no goal line** (avoids making clinicians feel bad)
-- **Subtitle text:** `⬛ ≥1.88 pt/hr (⭐) · 🔷 <1.88 pt/hr · Sorted highest → lowest · Dashed = dept cohort avg (X.XX pt/hr)`
-- **Pill below subtitle:** Single navy pill: `📊 Dept Cohort Avg: X.XX pt/hr · ⭐ = ≥1.88 pt/hr`
+- **Subtitle text:** `⬛ ≥1.70 pt/hr (⭐) · 🔷 <1.70 pt/hr · Sorted highest → lowest · Dashed = dept cohort avg (X.XX pt/hr)`
+- **Pill below subtitle:** Single navy pill: `📊 Dept Cohort Avg: X.XX pt/hr · ⭐ = ≥1.70 pt/hr`
 - **No separate leaderboard section** — the ⭐ in the chart label IS the indicator
 
 ```javascript
-const PPH_STAR = 1.88;
+const PPH_STAR = 1.70;
 // Sort highest→lowest, add ⭐ to names at/above threshold
 const pairs = [...].sort((a,b) => b.val - a.val);
 pphNames = pairs.map(([v,n]) => v >= PPH_STAR ? `${n} ⭐` : n);
@@ -503,7 +503,7 @@ git push "https://[TOKEN]@github.com/AZEMDoc33/myervisit.com.git" main
 ### Build steps:
 - [ ] Run full data analysis from Excel
 - [ ] Build `ed-metrics/2026/[month].html` using a prior published month as template
-- [ ] **PPH chart:** Sort highest→lowest · ⭐ appended to names ≥1.88 · dark/light navy · dept avg line only · no goal line
+- [ ] **PPH chart:** Sort highest→lowest · ⭐ appended to names ≥1.70 · dark/light navy · dept avg line only · no goal line
 - [ ] **LOS chart:** Sort lowest→highest · ⭐ color for ≤240 min · 300-min red dashed goal line
 - [ ] **LOS values:** Show as `Xh Ym` in mc-val, minutes in mc-sub
 - [ ] **Total Visits sub:** Show `AVG Daily: X.X pts`

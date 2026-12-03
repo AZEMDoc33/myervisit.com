@@ -409,9 +409,9 @@ html, body { overflow-x: hidden; max-width: 100%; }
     </div>
     <div class="chart-card">
       <div class="chart-title">Patients per Hour by Provider — April 2026 &nbsp;·&nbsp; Goal: ≥1.85 pt/hr</div>
-      <div class="chart-subtitle">⬛ ≥1.88 pt/hr (⭐) &nbsp;·&nbsp; 🔷 &lt;1.88 pt/hr &nbsp;·&nbsp; Sorted highest → lowest &nbsp;·&nbsp; Dashed = dept cohort avg (1.95 pt/hr)</div>
+      <div class="chart-subtitle">⬛ ≥1.70 pt/hr (⭐) &nbsp;·&nbsp; 🔷 &lt;1.70 pt/hr &nbsp;·&nbsp; Sorted highest → lowest &nbsp;·&nbsp; Dashed = dept cohort avg (1.95 pt/hr)</div>
       <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
-        <span style="background:rgba(36,59,85,0.08);color:#243b55;font-size:11px;font-weight:700;padding:4px 12px;border-radius:999px;border:1px solid rgba(36,59,85,0.15);">📊 Dept Cohort Avg: 1.95 pt/hr &nbsp;·&nbsp; ⭐ = ≥1.88 pt/hr</span>
+        <span style="background:rgba(36,59,85,0.08);color:#243b55;font-size:11px;font-weight:700;padding:4px 12px;border-radius:999px;border:1px solid rgba(36,59,85,0.15);">📊 Dept Cohort Avg: 1.95 pt/hr &nbsp;·&nbsp; ⭐ = ≥1.70 pt/hr</span>
       </div>
       <div class="chart-scroll-outer"><div class="chart-container" style="height:650px"><canvas id="providerPPHChart"></canvas></div></div>
     </div>
@@ -690,10 +690,10 @@ new Chart(document.getElementById('esi2D2DChart'),{
 });
 
 // PPH CHART — April
-const pphNames=["JABALI A","ANDONYAN A","BERMAN D","FAKLER R","MCKELVY A","PAVLUE B","LOMBARDI K","JIMENEZ A","FIGUEROA A","JONES S","LOGGINS B","WALLBRECHT J ⭐","WEIDENBACH K ⭐","BATIZY L ⭐","BOESCH D ⭐","HAPEMAN B ⭐","HUNTER J ⭐","ANDES J ⭐","EGBERT J ⭐","MCDOWELL M ⭐","CUMMINS E ⭐","FREEMAN H ⭐","BUNKER C ⭐","HAMBLIN L ⭐","RIGBY D ⭐","WOLSEY C ⭐","WINTER A ⭐","WRIGHT E ⭐"];
+const pphNames=["JABALI A", "ANDONYAN A", "BERMAN D", "FAKLER R", "MCKELVY A", "PAVLUE B", "LOMBARDI K", "JIMENEZ A", "FIGUEROA A ⭐", "JONES S ⭐", "LOGGINS B ⭐", "WALLBRECHT J ⭐", "WEIDENBACH K ⭐", "BATIZY L ⭐", "BOESCH D ⭐", "HAPEMAN B ⭐", "HUNTER J ⭐", "ANDES J ⭐", "EGBERT J ⭐", "MCDOWELL M ⭐", "CUMMINS E ⭐", "FREEMAN H ⭐", "BUNKER C ⭐", "HAMBLIN L ⭐", "RIGBY D ⭐", "WOLSEY C ⭐", "WINTER A ⭐", "WRIGHT E ⭐"];
 const pphVals=[1.33,1.50,1.61,1.65,1.65,1.65,1.67,1.68,1.79,1.83,1.85,1.88,1.88,1.89,1.90,1.94,1.98,1.99,1.99,2.01,2.02,2.11,2.25,2.27,2.30,2.38,2.44,3.08];
 const DEPT_AVG=1.95,PPH_GOAL=1.85;
-const PPH_STAR=1.88;const pphBg=pphVals.map(v=>v>=PPH_STAR?'rgba(36,59,85,0.88)':'rgba(100,130,170,0.38)');
+const PPH_STAR=1.70;const pphBg=pphVals.map(v=>v>=PPH_STAR?'rgba(36,59,85,0.88)':'rgba(100,130,170,0.38)');
 const pphBdr=pphVals.map(v=>v>=PPH_STAR?'rgba(36,59,85,1)':'rgba(100,130,170,0.6)');
 const pphGoalPlugin={id:'pphGoalLines',afterDraw(chart){
   const ctx=chart.ctx,xScale=chart.scales.x,top=chart.chartArea.top,bottom=chart.chartArea.bottom;
