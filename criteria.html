@@ -898,6 +898,9 @@ html, body {
 .verdict.oou-ok .verdict-sub { font-size:13px; opacity:1; }
 .crit-card.go .crit-title { color:#1F5E3D; }
 .crit-card.go .crit-dot, .crit-card.go .crit-list li::before { background:#2E7D52; }
+.crit-card.obs .crit-title { color:var(--obs-dim); }
+.crit-card.obs .crit-dot, .crit-card.obs .crit-list li::before { background:var(--obs); }
+html[data-theme="dark"] .crit-card.obs .crit-title { color:var(--obs); }
 html[data-theme="dark"] .verdict.oou-ok { background:rgba(46,125,82,0.18); border-color:rgba(95,186,131,0.32); color:#7FD0A0; }
 html[data-theme="dark"] .crit-card.go .crit-title { color:#7FD0A0; }
 
@@ -966,14 +969,15 @@ html[data-theme="dark"] .crit-card.go .crit-title { color:#7FD0A0; }
 
 /* Threshold highlights */
 .thr {
-  font-family: 'SF Mono', 'Fira Mono', 'Consolas', monospace;
-  font-size: 12.5px; font-weight: 600;
-  background: var(--surface-2);
-  color: var(--text);
-  padding: 1px 6px; border-radius: 5px;
-  border: 1px solid var(--border);
+  font-weight: 800; font-size: 1.04em;
+  color: var(--ip-dim); background: var(--ip-bg);
+  padding: 1px 6px; border-radius: 6px;
+  border: 1px solid var(--ip-border);
   white-space: nowrap;
 }
+html[data-theme="dark"] .thr { color: #FF9A9A; }
+.bgmc-alert .thr { color: var(--bgmc); background: var(--surface); border-color: var(--bgmc-border); }
+.crit-card.go .thr, .crit-card.obs .thr { color: var(--text); background: var(--surface-2); border-color: var(--border-2); }
 .calc-link {
   color: var(--bgmc);
   font-weight: 700;
@@ -1083,66 +1087,6 @@ html[data-theme="dark"] .crit-card.go .crit-title { color:#7FD0A0; }
   box-shadow: var(--shadow-sm);
 }
 .oou-note strong { color: var(--bgmc); }
-
-/* ═══════════════════════════════════════════════════════
-   STICKY BANNER
-════════════════════════════════════════════════════════ */
-.sticky-banner {
-  position: fixed; left: 0; right: 0; bottom: 0;
-  padding: 10px 18px calc(10px + env(safe-area-inset-bottom));
-  background: var(--surface);
-  border-top: 1px solid var(--border);
-  box-shadow: 0 -2px 12px rgba(0,0,0,0.07);
-  z-index: 40;
-}
-.sticky-banner.is-collapsed {
-  left: auto;
-  right: 12px;
-  bottom: 12px;
-  width: auto;
-  padding: 0;
-  border: 1px solid var(--border);
-  border-radius: var(--r-full);
-  box-shadow: var(--shadow-md);
-}
-.sticky-banner-inner {
-  position: relative;
-  max-width: 640px; margin: 0 auto;
-  padding-right: 34px;
-  font-size: 11.5px; line-height: 1.55;
-  color: var(--text-2); text-align: center; font-weight: 500;
-}
-.sticky-banner-inner strong { color: var(--obs-dim); font-weight: 700; }
-.sticky-banner-inner .emph  { color: var(--text); font-weight: 700; }
-.sticky-banner-toggle {
-  position: absolute;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 26px;
-  height: 26px;
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  background: var(--surface-2);
-  color: var(--text-2);
-  font-size: 16px;
-  line-height: 1;
-  cursor: pointer;
-}
-.sticky-banner-chip {
-  display: none;
-  padding: 10px 13px;
-  border: none;
-  background: transparent;
-  color: var(--obs-dim);
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 800;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.sticky-banner.is-collapsed .sticky-banner-inner { display: none; }
-.sticky-banner.is-collapsed .sticky-banner-chip { display: inline-flex; align-items: center; gap: 6px; }
 
 /* ═══════════════════════════════════════════════════════
    TOAST
@@ -1406,7 +1350,7 @@ html[data-theme="dark"] .prec-divider-not-ok {
   }
 }
 @media print {
-  .site-header, .sticky-banner { display: none; }
+  .site-header { display: none; }
   .main { padding: 0; }
 }
 
@@ -1817,7 +1761,7 @@ html[data-theme="dark"] .search-input { background: var(--surface); animation: n
     <section class="hero">
       <h1 id="heroTitle"><span class="cursor"></span></h1>
       <p>Instant admission criteria for the busy physician.</p>
-      <div class="hero-updated">Last update <span data-last-update></span></div>
+      <div class="hero-updated">Version <span data-app-version></span> · Updated <span data-last-update></span></div>
     </section>
 
     <div class="search-wrap" id="searchWrap">
@@ -1929,7 +1873,7 @@ html[data-theme="dark"] .search-input { background: var(--surface); animation: n
 
       <div class="credit">
         Eric Cummins, MD · Facility Medical Director, BGMC ED<br>
-        Version 2.1 · Last update <span data-last-update></span> · <a href="https://myervisit.com">myervisit.com</a><br>
+        Version <span data-app-version></span> · Last update <span data-last-update></span> · <a href="https://myervisit.com">myervisit.com</a><br>
         <a class="credit-email" href="mailto:eric.cummins33@gmail.com?subject=Feedback%20for%20Observation%20or%20Inpatient%20Website">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;vertical-align:-1px;margin-right:4px"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>Contact me for recommendations
         </a>
@@ -1989,17 +1933,6 @@ html[data-theme="dark"] .search-input { background: var(--surface); animation: n
   </div>
 
 </main>
-
-<!-- ═══ STICKY BANNER ═══ -->
-<div class="sticky-banner">
-  <div class="sticky-banner-inner">
-    <strong>Observation</strong> often requires inability to tolerate PO, ongoing IV needs, or labs/vitals requiring monitoring not safely done outpatient —
-    expected to resolve in <span class="emph">&lt;2 midnights</span>. When in doubt: <span class="emph">OBS.</span>
-    <button class="sticky-banner-toggle" type="button" onclick="toggleStickyBanner(true)" aria-label="Collapse observation reminder">×</button>
-  </div>
-  <button class="sticky-banner-chip" type="button" onclick="toggleStickyBanner(false)" aria-label="Show observation reminder">OBS tip</button>
-</div>
-
 
 <!-- ═══ CALCULATOR MODAL ═══ -->
 <div class="calc-overlay" id="calcOverlay" onclick="if(event.target===this)closeCalc()">
@@ -2273,10 +2206,12 @@ const DX = [
       ] } },
   { id:'neutropenia', name:'Neutropenia / Neutropenic Fever', cat:'heme',
     ip:['Neutropenic fever WITH another inpatient-level criterion (e.g., hemodynamic instability, acute renal failure, hypoxia, severe sepsis)'],
-    obs:'Neutropenic fever WITHOUT an identified source and otherwise stable — observation status.',
-    notesLabel:'Placement — ANC <1,000',
-    notes:'ANC <1,000 cannot go to the OOU (semi-private rooms — needs neutropenic precautions). Place upstairs on the inpatient floor, even if observation status.',
-    alwaysIP:false,
+    obs:null, notes:null, alwaysIP:false,
+    oou:{ lists:[   // no title = no verdict box at the top
+      { tone:'obs', label:'Observation status', aux:'', items:[
+        '<strong>Stable neutropenic fever</strong> with no identified source is observation status.',
+        '<strong>Needs a private room.</strong>'] }
+    ] },
     flags:['ANC <1,000 cannot go to the OOU due to semi-private rooms. Place upstairs regardless of inpatient vs. observation status.'] },
   { id:'sickle-cell', name:'Sickle Cell Disease', cat:'heme',
     ip:['Pain crisis — typically inpatient due to anticipated prolonged management',
@@ -2482,8 +2417,8 @@ const DX = [
         'Outpatient failure: insufficient improvement on appropriate regimen of sufficient duration, or inability to tolerate outpatient regimen'],
     obs:null,
     notesLabel:'CURB-65 Score',
-    notes:'CURB-65 (1 point each): Confusion (new) · BUN >18 mg/dL · RR ≥30 · SBP <90 or DBP <60 · Age >65. <strong>CURB-65 Score ≥3 = Inpatient.</strong> <a class="calc-link" href="#" onclick="event.preventDefault();openCalc(\'curb65\')">CURB-65 Calculator →</a>',
-    notesRaw:'CURB-65 (1 point each): Confusion (new) · BUN >18 mg/dL · RR ≥30 · SBP <90 or DBP <60 · Age >65. CURB-65 Score ≥3 = Inpatient.',
+    notes:'CURB-65 (1 point each): Confusion (new) · BUN >19 mg/dL · RR ≥30 · SBP <90 or DBP ≤60 · Age ≥65. <strong>CURB-65 Score ≥3 = Inpatient.</strong> <a class="calc-link" href="#" onclick="event.preventDefault();openCalc(\'curb65\')">CURB-65 Calculator →</a>',
+    notesRaw:'CURB-65 (1 point each): Confusion (new) · BUN >19 mg/dL · RR ≥30 · SBP <90 or DBP ≤60 · Age ≥65. CURB-65 Score ≥3 = Inpatient.',
     alwaysIP:false, flags:[] },
   { id:'pneumothorax', name:'Pneumothorax', cat:'pulm',
     ip:['<strong>Chest tube or pigtail catheter placed — admit as inpatient.</strong> Any tube thoracostomy for pneumothorax, including a small-bore pigtail catheter, strongly supports inpatient admission.',
@@ -2603,19 +2538,19 @@ const SEARCH_ALIASES = {
   'pleural-effusion': ['effusion', 'sob', 'shortness of breath', 'dyspnea', 'hypoxia', 'thoracentesis', 'empyema', 'plural effusion', 'pleural fluid', 'effussion'],
   'pneumonia': ['pna', 'sob', 'shortness of breath', 'dyspnea', 'hypoxia', 'oxygen', 'fever', 'cough', 'tachypnea', 'curb', 'psi', 'port', 'pnuemonia', 'pnemonia', 'pneumonea', 'numonia', 'infiltrate', 'consolidation', 'cap', 'aspiration'],
   'pneumothorax': ['ptx', 'collapsed lung', 'sob', 'shortness of breath', 'dyspnea', 'hypoxia', 'chest tube', 'pigtail', 'pigtail catheter', 'tube thoracostomy', 'thoracostomy', 'pnuemothorax', 'pneumothrax', 'pneumo'],
-  'pe': ['pulmonary embolism', 'blood clot', 'sob', 'shortness of breath', 'dyspnea', 'hypoxia', 'troponin', 'right heart strain', 'rv strain', 'pulmonary embolus', 'pulmonary emboli', 'embolism', 'pesi', 'saddle embolus', 'ctpa'],
+  'pe': ['pe', 'pulmonary embolism', 'blood clot', 'sob', 'shortness of breath', 'dyspnea', 'hypoxia', 'troponin', 'right heart strain', 'rv strain', 'pulmonary embolus', 'pulmonary emboli', 'embolism', 'pesi', 'saddle embolus', 'ctpa'],
   'aki': ['acute renal failure', 'kidney failure', 'creatinine', 'anuria', 'gfr', 'kidney injury', 'renal insufficiency', 'elevated creatinine', 'rising creatinine'],
   'kidney-stone': ['renal colic', 'ureteral stone', 'ureterolithiasis', 'hydronephrosis', 'flank pain', 'urosepsis', 'nephrolithiasis', 'nephrolithias', 'kidney stones', 'renal stone', 'uroliths'],
   'hemodialysis': ['dialysis', 'esrd', 'hyperkalemia', 'fluid overload', 'pulmonary edema', 'hypoxia', 'uremia', 'dialisis', 'dyalisis', 'missed dialysis', 'hd'],
   'urinary-retention': ['hematuria', 'gross hematuria', 'bladder irrigation', 'continuous bladder irrigation', 'cbi', 'bladder outlet obstruction', 'boo', 'clot retention', 'clots', 'urinary retention', 'retention', 'foley', '3-way catheter', 'three way catheter', 'murphy drip', 'cant urinate', 'unable to void', 'hematurea', 'hematura', 'blood in urine', 'bph'],
-  'hyponatremia': ['low sodium', 'hyponatermia', 'sodium 125', 'siadh'],
-  'hypernatremia': ['high sodium', 'hypernatermia', 'dehydration sodium'],
-  'hypokalemia': ['low potassium', 'hypokalemea', 'potassium low', 'k low'],
-  'hyperkalemia': ['high potassium', 'hyperkalemea', 'peaked t waves', 'k high'],
-  'hypocalcemia': ['low calcium', 'hypocalcemea'],
-  'hypercalcemia': ['high calcium', 'hypercalcemea', 'malignancy calcium'],
-  'hypomagnesemia': ['low magnesium', 'low mag', 'hypomag'],
-  'hypermagnesemia': ['high magnesium', 'high mag', 'hypermag'],
+  'hyponatremia': ['na', 'sodium', 'low sodium', 'hyponatermia', 'sodium 125', 'siadh'],
+  'hypernatremia': ['na', 'sodium', 'high sodium', 'hypernatermia', 'dehydration sodium'],
+  'hypokalemia': ['k', 'potassium', 'hypo k', 'low potassium', 'hypokalemea', 'potassium low', 'k low'],
+  'hyperkalemia': ['k', 'potassium', 'hyper k', 'high potassium', 'hyperkalemea', 'peaked t waves', 'k high'],
+  'hypocalcemia': ['ca', 'calcium', 'low calcium', 'hypocalcemea'],
+  'hypercalcemia': ['ca', 'calcium', 'high calcium', 'hypercalcemea', 'malignancy calcium'],
+  'hypomagnesemia': ['mg', 'mag', 'magnesium', 'low magnesium', 'low mag', 'hypomag'],
+  'hypermagnesemia': ['mg', 'mag', 'magnesium', 'high magnesium', 'high mag', 'hypermag'],
   'rhabdomyolysis': ['rhabdo', 'rabdo', 'ck elevation', 'creatine kinase', 'muscle breakdown'],
   'hypoglycemia': ['low blood sugar', 'low glucose', 'hypoglycemea', 'sulfonylurea', 'glipizide', 'glyburide', 'glimepiride', 'insulin overdose', 'd50', 'd10'],
   'alcohol-withdrawal': ['etoh', 'etoh withdrawal', 'withdrawal', 'withdraw', 'dts', 'delirium tremens', 'ciwa', 'ciwa ar', 'detox', 'alchohol', 'achohol', 'alcohal', 'drinking', 'librium', 'phenobarbital'],
@@ -3026,7 +2961,7 @@ function renderDx(dxId, push=true) {
   // Verdict
   const hasIP = (d.ip && d.ip.length > 0) || (d.ipGroups && d.ipGroups.length > 0);
   let vCls, vIco, vTitle, vSub;
-  if (d.oou) {
+  if (d.oou && d.oou.title) {
     vCls='oou-ok'; vIco='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
     vTitle=d.oou.title; vSub=d.oou.sub;
   } else if (!hasIP) {
@@ -3052,9 +2987,8 @@ function renderDx(dxId, push=true) {
       ${favBtnHTML(dxId)}
     </div>
     <h1 class="dx-name">${escHTML(d.name)}</h1>
-  </div>
-
-  <div class="verdict ${vCls}">
+  </div>`;
+  if (!d.oou || d.oou.title) html += `<div class="verdict ${vCls}">
     <div class="verdict-ico">${vIco}</div>
     <div class="verdict-txt">${vTitle}<span class="verdict-sub">${vSub}</span></div>
   </div>`;
@@ -3062,7 +2996,7 @@ function renderDx(dxId, push=true) {
   (d.flags||[]).forEach(f => {
     html += `<div class="bgmc-alert">
       <div class="bgmc-alert-ico">${svg('shield')}</div>
-      <div><span class="bgmc-label">BGMC</span>${escHTML(f)}</div>
+      <div><span class="bgmc-label">BGMC</span>${markThresholds(f)}</div>
     </div>`;
   });
 
@@ -3073,7 +3007,7 @@ function renderDx(dxId, push=true) {
         <div class="crit-title"><span class="crit-dot"></span>${l.label}</div>
         <div class="crit-aux">${l.aux}</div>
       </div>
-      <div class="crit-body"><ul class="crit-list">${l.items.map(i => `<li>${i}</li>`).join('')}</ul></div>
+      <div class="crit-body"><ul class="crit-list">${l.items.map(i => `<li>${markThresholds(i)}</li>`).join('')}</ul></div>
     </div>`;
   });
 
@@ -3123,16 +3057,20 @@ function renderDx(dxId, push=true) {
   showView('diagnosis');
 }
 
+/* Makes every cutoff (<20,000, >2× baseline, ≥65) stand out. Works on plain
+   text and on items that already contain links or bold. */
+const THR_RE = /[<>≥≤]\s?\d[\d,]*(?:\.\d+)?(?:[–-]\d+(?:\.\d+)?)?(?:\s?(?:mg\/dL|g\/dL|mEq\/L|mmHg|mOsm\/kg|ng\/L|ng\/mL|\/mm³|mm³|cm|%|°C|°F|weeks|days|hours|midnights|minutes|min)(?![a-z]))?(?:\s?×(?:\s?(?:ULN|baseline|normal))?)?/g;
 function markThresholds(text) {
-  // Preserve any pre-inserted HTML links
-  if (text.includes('<a ') || text.includes('<strong>')) return text.replace(
-    /([<>≥≤]\s?\d+(?:\.\d+)?(?:\s?(?:mg\/dL|mEq\/L|mmHg|mOsm\/kg|ng\/L|mm³|ng\/mL|%|°C|°F|weeks))?(?:\s?×\s?(?:ULN|baseline|normal))?)/g,
-    '<span class="thr">$1</span>'
-  );
-  return escHTML(text).replace(
-    /([<>≥≤]\s?\d+(?:\.\d+)?(?:\s?(?:mg\/dL|mEq\/L|mmHg|mOsm\/kg|ng\/L|mm³|ng\/mL|%|°C|°F|weeks))?(?:\s?×\s?(?:ULN|baseline|normal))?)/g,
-    '<span class="thr">$1</span>'
-  );
+  return String(text).split(/(<\/?[a-z][^>]*>)/i).map((part, i) => {
+    if (i % 2) return part;                      // an HTML tag: leave alone
+    const t = part.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
+    let out = '', last = 0;
+    for (const m of t.matchAll(THR_RE)) {
+      out += escHTML(t.slice(last, m.index)) + `<span class="thr">${escHTML(m[0])}</span>`;
+      last = m.index + m[0].length;
+    }
+    return out + escHTML(t.slice(last));
+  }).join('');
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -3187,18 +3125,6 @@ function toggleReferenceAid() {
   btn.setAttribute('aria-expanded', String(show));
 }
 
-function toggleStickyBanner(collapse) {
-  const banner = document.querySelector('.sticky-banner');
-  if (!banner) return;
-  banner.classList.toggle('is-collapsed', collapse);
-  try { localStorage.setItem('gw-obs-tip-collapsed', collapse ? '1' : '0'); } catch(e) {}
-}
-(function initStickyBanner() {
-  try {
-    if (localStorage.getItem('gw-obs-tip-collapsed') === '1') toggleStickyBanner(true);
-  } catch(e) {}
-})();
-
 /* ═══════════════════════════════════════════════════════
    SEARCH
 ════════════════════════════════════════════════════════ */
@@ -3217,7 +3143,14 @@ function onSearch(val) {
 
   const q = val.toLowerCase().trim();
   if (!SEARCH_INDEX) buildSearchIndex();
-  let hits = SEARCH_INDEX.filter(e => e.text.includes(q)).map(e => e.item).sort((a,b) => {
+  /* 1 to 2 letters (PE, K, Na): only names and aliases that START with it,
+     otherwise "pe" also hits "persistent", "hypertension" and 40 others. */
+  let found = q.length <= 2 ? SEARCH_INDEX.filter(e => e.names.includes(' ' + q)) : [];
+  if (!found.length) found = SEARCH_INDEX.filter(e => e.text.includes(q));
+  const exact = d => (SEARCH_ALIASES[d.id] || d.aliases || []).some(t => cleanSearchText(t) === q) || d.name.toLowerCase() === q;
+  let hits = found.map(e => e.item).sort((a,b) => {
+    const ea = exact(a), eb = exact(b);          // the term itself always beats a partial match
+    if (ea !== eb) return ea ? -1 : 1;
     const as=a.name.toLowerCase().startsWith(q), bs=b.name.toLowerCase().startsWith(q);
     if (as&&!bs) return -1; if (!as&&bs) return 1;
     const aa = (SEARCH_ALIASES[a.id] || a.aliases || []).some(term => cleanSearchText(term).startsWith(q));
@@ -3998,7 +3931,7 @@ const CALCS = {
     mdcalc:'https://www.mdcalc.com/curb-65-score-pneumonia-severity',
     build: () =>
       chk('c-conf','Confusion (new disorientation)',1) +
-      chk('c-bun','BUN >18 mg/dL (>7 mmol/L)',1) +
+      chk('c-bun','BUN >19 mg/dL (>7 mmol/L)',1) +
       chk('c-rr','Respiratory rate ≥30',1) +
       chk('c-bp','SBP <90 or DBP ≤60 mmHg',1) +
       chk('c-age','Age ≥65',1),
@@ -4384,6 +4317,8 @@ document.addEventListener('keydown', e => {
 
 /* Single place to change the "Last update" date shown on the home screen */
 const LAST_UPDATE = '12.21.2026';
+const APP_VERSION = '2.2';
+document.querySelectorAll('[data-app-version]').forEach(el => { el.textContent = APP_VERSION; });
 document.querySelectorAll('[data-last-update]').forEach(el => { el.textContent = LAST_UPDATE; });
 
 /* ── Toast ── */
@@ -4453,14 +4388,17 @@ function searchWords(list) {
     .forEach(w => { if (w.length >= 3) out.add(w); });
   return [...out];
 }
+function searchNames(list) {
+  return ' ' + cleanSearchText(list.filter(Boolean).join(' ')).replace(/[^a-z0-9]+/g, ' ');
+}
 function buildSearchIndex() {
   SEARCH_INDEX = [
     ...DX.map(d => ({
-      item: d, text: searchTextForDx(d),
+      item: d, text: searchTextForDx(d), names: searchNames([d.name, ...(SEARCH_ALIASES[d.id] || [])]),
       vocab: searchWords([d.name, d.id.replace(/-/g, ' '), ...(SEARCH_ALIASES[d.id] || [])])
     })),
     ...SPECIAL_SEARCH.map(s => ({
-      item: {...s, special:true}, text: searchTextForSpecial(s),
+      item: {...s, special:true}, text: searchTextForSpecial(s), names: searchNames([s.name, ...(s.aliases || [])]),
       vocab: searchWords([s.name, ...(s.aliases || [])])
     }))
   ];
