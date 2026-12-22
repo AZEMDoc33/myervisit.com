@@ -616,6 +616,7 @@ If edits to existing months are needed, use targeted `str_replace` on specific l
 - **Infection tree stepper:** each `.dtree-b` branch carries `data-go` = next question number, `result`, or `end`. Keep that attribute when editing branch wording.
 - **Blog images are WebP** (`images/*.webp`). Convert new artwork before adding it.
 - **Version 2.2 (12.21.2026):** bump `APP_VERSION` with `LAST_UPDATE`. The bottom observation banner was removed; do not add it back. `markThresholds()` highlights every cutoff in criteria, BGMC notes and `oou` lists. Searches of 1 to 2 letters match names and aliases only, and an exact alias always ranks first.
+- **Contact Precautions layout (12.21.2026):** grouped by answer, not by organism type: red (active or past 12 months), amber (active only), green (okay), gray (depends). One line per organism, tap for detail. A new organism goes in the matching array in `showIDPrecautions()`; short hints live in `HINT`.
 - **OOU placement cards (12.21.2026):** a `DX` entry with an `oou:{title, sub, lists}` object shows a green verdict and bullet lists instead of inpatient criteria (see `infectious-diarrhea`, `chemo-precautions`). `alsoCat:['id']` lists one card under a second category; always filter with `inCat()`. `oou` text is not searched, so add terms to `SEARCH_ALIASES`.
 - **Integrity check before every push:** `node --check` each inline script, `</body>` and `</html>` exactly once.
 

@@ -1259,68 +1259,6 @@ html[data-theme="dark"] .prec-legend-item.req { background: var(--ip-bg); }
 .prec-footer strong { color: var(--text); font-style: normal; }
 
 
-/* OOU-appropriate green block */
-.prec-oou-ok-wrap {
-  background: #F0FAF4;
-  border: 2px solid #2E7D52;
-  border-radius: var(--r-lg);
-  padding: 14px 14px 10px;
-  margin-bottom: 0;
-  position: relative;
-}
-html[data-theme="dark"] .prec-oou-ok-wrap {
-  background: rgba(46,125,82,0.12);
-  border-color: rgba(46,125,82,0.50);
-}
-.prec-oou-ok-label {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 12px;
-  flex-wrap: wrap;
-}
-.prec-oou-ok-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  background: #2E7D52;
-  color: white;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  padding: 5px 14px;
-  border-radius: var(--r-full);
-  white-space: nowrap;
-}
-.prec-oou-ok-sub {
-  font-size: 12px;
-  color: #2E7D52;
-  font-weight: 600;
-}
-html[data-theme="dark"] .prec-oou-ok-sub { color: #5FBA83; }
-/* Override row border for rows inside the green block */
-.prec-oou-ok-wrap .prec-row.no-row::before { background: #2E7D52; }
-.prec-oou-ok-wrap .prec-row {
-  border-color: rgba(46,125,82,0.20);
-}
-
-/* Divider banner */
-.prec-divider-not-ok {
-  text-align: center;
-  padding: 9px 14px;
-  margin: 10px 0 12px;
-  background: var(--ip-bg);
-  border: 1px dashed var(--ip-border);
-  border-radius: var(--r-sm);
-  font-size: 12.5px;
-  color: var(--ip-dim);
-  font-weight: 600;
-  line-height: 1.5;
-}
-html[data-theme="dark"] .prec-divider-not-ok {
-  background: var(--ip-bg);
-  border-color: var(--ip-border);
-}
 
 @media (min-width: 480px) {
   .hero h1 { font-size: 40px; }
@@ -1507,8 +1445,25 @@ html[data-theme="dark"] .prec-divider-not-ok {
 .prec-chip:hover{border-color:#98a4b2}
 .prec-chip:focus-visible{outline:2px solid var(--bgmc,#1B3A6B);outline-offset:2px}
 .prec-chip.on{background:var(--bgmc,#1B3A6B);border-color:var(--bgmc,#1B3A6B);color:#fff}
+.prec-grp{border-radius:var(--r-lg);border:1.5px solid var(--gc);background:var(--surface);overflow:hidden;margin-bottom:14px;box-shadow:var(--shadow-sm)}
+.pg-stop{--gc:#B52828;--gb:#B52828} .pg-now{--gc:#9A6B10;--gb:#8A5F0C} .pg-ok{--gc:#2E7D52;--gb:#2E7D52} .pg-dep{--gc:#5B6673;--gb:#5B6673}
+.pg-head{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--gb);color:#fff}
+.pg-ico{display:flex;flex-shrink:0} .pg-ico svg{width:22px;height:22px}
+.pg-title{font-size:16px;font-weight:800;line-height:1.25} .pg-sub{font-size:13px;line-height:1.35;margin-top:1px}
+.pg-label{padding:10px 16px 6px;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--text-2);background:var(--surface-2)}
+.prec-grp .prec-row{background:none;border:0;border-top:1px solid var(--border);border-radius:0;box-shadow:none;padding:0}
+.pg-head + .prec-row,.pg-label + .prec-row{border-top:0}
+.prec-row::before{display:none}
+.prec-row summary{display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 16px;cursor:pointer;list-style:none}
+.prec-row summary::-webkit-details-marker{display:none}
+.prec-grp .prec-row-name{font-size:15px;font-weight:600;min-width:0}
+.prec-hint{font-size:12.5px;color:var(--text-2);text-align:right;flex-shrink:0;max-width:44%}
+.prec-chev{display:flex;color:var(--text-2)} .prec-chev svg{width:16px;height:16px}
+.prec-row[open] .prec-chev{transform:rotate(180deg)}
+.prec-grp .prec-row-note{padding:0 16px 14px;font-size:14px}
+.pg-part.hide{display:none}
 .prec-hitcount{font-size:.76rem;color:#6b7986;margin-top:9px;font-variant-numeric:tabular-nums}
-.prec-grp.hide,.prec-row.hide,.prec-divider-not-ok.hide,.prec-legend.hide{display:none}
+.prec-grp.hide,.prec-row.hide{display:none}
 .prec-nohit{padding:22px;text-align:center;color:#6b7986;font-size:.88rem;
   border:1px dashed var(--line,#dfe3e8);border-radius:10px;margin-top:4px}
 
@@ -3059,7 +3014,7 @@ function renderDx(dxId, push=true) {
 
 /* Makes every cutoff (<20,000, >2× baseline, ≥65) stand out. Works on plain
    text and on items that already contain links or bold. */
-const THR_RE = /[<>≥≤]\s?\d[\d,]*(?:\.\d+)?(?:[–-]\d+(?:\.\d+)?)?(?:\s?(?:mg\/dL|g\/dL|mEq\/L|mmHg|mOsm\/kg|ng\/L|ng\/mL|\/mm³|mm³|cm|%|°C|°F|weeks|days|hours|midnights|minutes|min)(?![a-z]))?(?:\s?×(?:\s?(?:ULN|baseline|normal))?)?/g;
+const THR_RE = /[<>≥≤]\s?\d+(?:,\d{3})*(?:\.\d+)?(?:[–-]\d+(?:\.\d+)?)?(?:\s?(?:mg\/dL|g\/dL|mEq\/L|mmHg|mOsm\/kg|ng\/L|ng\/mL|\/mm³|mm³|cm|%|°C|°F|weeks|days|hours|midnights|minutes|min)(?![a-z]))?(?:\s?×(?:\s?(?:ULN|baseline|normal))?)?/g;
 function markThresholds(text) {
   return String(text).split(/(<\/?[a-z][^>]*>)/i).map((part, i) => {
     if (i % 2) return part;                      // an HTML tag: leave alone
@@ -3147,7 +3102,7 @@ function onSearch(val) {
      otherwise "pe" also hits "persistent", "hypertension" and 40 others. */
   let found = q.length <= 2 ? SEARCH_INDEX.filter(e => e.names.includes(' ' + q)) : [];
   if (!found.length) found = SEARCH_INDEX.filter(e => e.text.includes(q));
-  const exact = d => (SEARCH_ALIASES[d.id] || d.aliases || []).some(t => cleanSearchText(t) === q) || d.name.toLowerCase() === q;
+  const exact = d => (SEARCH_ALIASES[d.id] || d.aliases || []).some(t => cleanSearchText(t) === q) || d.name.toLowerCase() === q || d.id === q;
   let hits = found.map(e => e.item).sort((a,b) => {
     const ea = exact(a), eb = exact(b);          // the term itself always beats a partial match
     if (ea !== eb) return ea ? -1 : 1;
@@ -3402,19 +3357,27 @@ function showIDPrecautions(preFilter) {
       note:'Not a single rule. Acinetobacter, Pseudomonas, CRE/CPO and CephR Klebsiella in urine carry the 1-year rule. ESBL and resistant E. coli do not. Any of these actively infected still needs a private room \u2014 the observation unit has a shared bathroom.' },
   ];
 
+  /* One line per organism; tap to open the detail. The group it sits in is the answer. */
+  const HINT = {
+    'MRSA':'e.g., draining wound', 'VRE':'transplant exception', 'C-diff (Rule-Out)':'until negative',
+    'Cellulitis (Hx MRSA)':'no draining wound',
+    'Prior Positive Blood Culture (previous encounter)':'unless 1 of the 6'
+  };
   function makeRow(r) {
     const hay = ' ' + precNorm(r.name + ' ' + r.type + ' ' + r.note + ' ' + (r.alias || '')) + ' ';
-    return `<div class="prec-row ${r.room === 'req' ? 'req-row' : r.room === 'rec' ? 'rec-row' : 'no-row'}" data-hay="${escHTML(hay)}">
-      <div class="prec-row-top">
-        <div class="prec-row-name">${escHTML(r.name)}</div>
-        <span class="prec-type-badge">${escHTML(r.type)}</span>
-      </div>
-      <div class="prec-row-note">${escHTML(r.note)}</div>
-    </div>`;
+    return `<details class="prec-row" data-hay="${escHTML(hay)}">
+      <summary><span class="prec-row-name">${escHTML(r.name)}</span>${HINT[r.name] ? `<span class="prec-hint">${escHTML(HINT[r.name])}</span>` : ''}<span class="prec-chev">${svg('chevDn')}</span></summary>
+      <div class="prec-row-note"><span class="prec-type-badge">${escHTML(r.type)}</span> ${escHTML(r.note)}</div>
+    </details>`;
   }
-
-  const CHIPS = ['C. diff','MRSA','VRE','ESBL','E. coli','CRE','Acinetobacter','Pseudomonas',
-                 'C. auris','Klebsiella','UTI','Blood culture','Group A Strep','COVID','RSV','Influenza'];
+  const rows = list => list.map(makeRow).join('');
+  const group = (tone, ico, title, sub, body) => `<section class="prec-grp pg-${tone}">
+    <div class="pg-head"><span class="pg-ico">${ico}</span><div><div class="pg-title">${title}</div><div class="pg-sub">${sub}</div></div></div>
+    ${body}
+  </section>`;
+  const sub = (label, list) => `<div class="pg-part"><div class="pg-label">${label}</div>${rows(list)}</div>`;
+  const byName = (list, test) => list.filter(r => test(r.name));
+  const isCdiff = n => n.startsWith('C-diff'), isUTI = n => n === 'MDRO UTI';
 
   let html = `
   <div class="oou-hero" style="border-color:var(--bgmc-border)">
@@ -3422,43 +3385,19 @@ function showIDPrecautions(preFilter) {
     <div>
       <div class="oou-hero-label" style="color:var(--bgmc)">Infectious Disease</div>
       <div class="oou-hero-title">Contact Precautions</div>
-      <div class="oou-hero-sub">Gateway OOU \u00b7 Isolation requirements and private room guidance</div>
+      <div class="oou-hero-sub">Can this patient go to the OOU? Rooms are semi-private.</div>
     </div>
   </div>
 
   <div class="prec-search-wrap">
     <label for="precSearch" class="sr-only" style="position:absolute;left:-9999px">Search organisms</label>
     <input id="precSearch" class="prec-search" type="search" autocomplete="off" enterkeyhint="search"
-      placeholder="Search organism \u2014 try &ldquo;cdiff&rdquo;, &ldquo;ESBL&rdquo;, &ldquo;E. coli&rdquo;, &ldquo;KPC&rdquo;\u2026"
-      oninput="precFilter(this.value)">
-    <div class="prec-chips">
-      ${CHIPS.map(c => `<button type="button" class="prec-chip" onclick="precChip(this,'${escHTML(c)}')">${escHTML(c)}</button>`).join('')}
-    </div>
+      placeholder="Search organism (cdiff, ESBL, KPC)" oninput="precFilter(this.value)">
     <div class="prec-hitcount" id="precHitCount"></div>
   </div>
 
   <div class="prec-bcx-alert" id="precBcxAlert">
-    <div class="prec-bcx-title">⛔ &nbsp;Positive blood culture on THIS visit = inpatient</div>
-    <div class="prec-bcx-body">
-      An actively positive blood culture on the current encounter indicates <strong>bacteremia and is an inpatient admission</strong>,
-      not an observation case. That holds for every organism, including pan-sensitive ones, and is true whether or not isolation is required.
-      <br><br>
-      A blood culture positive on a <strong>previous</strong> encounter is a different question. It does not automatically block the OOU
-      — only the six automatic 1-year organisms carry forward.
-    </div>
-  </div>
-
-  <div class="prec-spec-note" id="precSpecNote">
-    <div class="prec-spec-title">\u{1F9EB} &nbsp;The 1-year rule follows the ORGANISM, not the specimen</div>
-    <div class="prec-spec-body">
-      Urine, wound, blood, sputum or a screening swab \u2014 Policy 118 counts them <strong>exactly the same</strong>.
-      A CRE that grew from a urine culture carries the same 12 months as a CRE from a blood culture, and
-      <strong>colonization counts the same as infection</strong>. The clock is anchored to the body site the organism
-      came from, not to the type of specimen. There is no &ldquo;it was only urine&rdquo; exception anywhere in the policy.
-      <br><br>
-      It runs the other way too: a prior <strong>positive blood culture carries nothing forward</strong> unless the
-      organism is one of the six below.
-    </div>
+    <div class="prec-bcx-title" style="margin:0">Positive blood culture on THIS visit = inpatient, any organism</div>
   </div>
 
   <div id="precNoHit" class="prec-nohit" hidden>
@@ -3466,33 +3405,26 @@ function showIDPrecautions(preFilter) {
     (Clostridioides difficile, Acinetobacter baumannii), or clear the search to see all.
   </div>
 
-  <div class="prec-grp">
-    <div class="prec-oou-ok-wrap">
-      <div class="prec-oou-ok-label">
-        <span class="prec-oou-ok-pill">\u2713 OOU Appropriate</span>
-        <span class="prec-oou-ok-sub">Standard precautions \u2014 semi-private room acceptable</span>
-      </div>
-      <div class="prec-rows">${OOU_OK.map(makeRow).join('')}</div>
-    </div>
-  </div>
+  ${group('stop', svg('x',3), 'Not for the OOU', 'Active now <strong>or</strong> positive in the past 12 months', rows(MDRO))}
+  ${group('now', svg('clock',2.5), 'Not while active', 'Active now = no OOU. Past history alone = okay.',
+    sub('Resistant organisms', byName(MDRO_COND, n => !isUTI(n))) +
+    sub('C. diff', byName(RESP_PRIV, isCdiff)) +
+    sub('Respiratory and strep', byName(RESP_PRIV, n => !isCdiff(n))))}
+  ${group('ok', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>', 'Okay for the OOU', 'Standard precautions. Semi-private room is fine.', rows(OOU_OK))}
+  ${group('dep', svg('info',2.5), 'Go by the organism', 'Look up what grew, then use the lists above', rows(byName(MDRO_COND, isUTI)))}
 
-  <div class="prec-divider-not-ok">
-    <span>\u2b07 Everything below requires a private room \u2014 <strong>not OOU appropriate</strong></span>
-  </div>
-
-  <div class="prec-grp">
-    <div class="prec-section-hdr resp">\u{1FAC1} &nbsp;Respiratory / Contact Conditions</div>
-    <div class="prec-rows">${RESP_PRIV.map(makeRow).join('')}</div>
-  </div>
-
-  <div class="prec-grp">
-    <div class="prec-section-hdr mdro">\u26a0 &nbsp;MDROs \u2014 Automatic Contact \u00d7 1 Year &nbsp;|&nbsp; Private Room + EVS Terminal Clean</div>
-    <div class="prec-rows">${MDRO.map(makeRow).join('')}</div>
-  </div>
-
-  <div class="prec-grp">
-    <div class="prec-section-hdr mdro">\u2753 &nbsp;MDROs \u2014 NOT Automatic 1 Year &nbsp;|&nbsp; Depends on Active Infection</div>
-    <div class="prec-rows">${MDRO_COND.map(makeRow).join('')}</div>
+  <div class="expand-card" id="precRule">
+    <button class="expand-btn note-btn" onclick="tog('precRule')">
+      <div class="exp-ico">ℹ️</div>
+      <div class="expand-label">How the 1-year rule works</div>
+      <div class="expand-chev">${svg('chevDn')}</div>
+    </button>
+    <div class="expand-body"><div class="expand-body-inner">
+      The rule follows the <strong>organism, not the specimen</strong>. Urine, wound, blood, sputum or a screening swab
+      all count the same, and <strong>colonization counts the same as infection</strong>. The clock is anchored to the body
+      site the organism came from. A prior positive blood culture carries nothing forward unless the organism is one of the
+      6 in the red list.
+    </div></div>
   </div>
 
   <button class="prec-link-btn" onclick="showInfectionTree()">
@@ -3517,13 +3449,8 @@ function showIDPrecautions(preFilter) {
     </div>
   </button>
 
-  <div class="prec-footer" style="margin-top:4px">
-    <em>OOU = Observation Unit · MDRO = Multi-Drug-Resistant Organism</em>
-  </div>
-
   <div class="prec-footer" style="margin-top:10px">
-    <strong>Note:</strong> The MDRO contact precaution indicator auto-populates for 1 year only for the six organisms in the
-    <em>Automatic Contact \u00d7 1 Year</em> section above. MRSA, VRE and ESBL do not carry forward on history alone \u2014 they require active infection.
+    <strong>Note:</strong> The MDRO contact precaution indicator auto-populates for 1 year only for the 6 organisms in the red list. MRSA, VRE and ESBL do not carry forward on history alone \u2014 they require active infection.
     Questions regarding isolation status: Infectious Disease <strong>480-543-2280</strong>.
   </div>`;
 
@@ -3555,20 +3482,17 @@ function precFilter(val) {
     row.classList.toggle('hide', !hit);
     if (hit) shown++;
   });
+  // Few matches left: open them so the detail is already showing
+  rows.forEach(row => { row.open = tokens.length > 0 && shown <= 3 && !row.classList.contains('hide'); });
 
   // Hide any group whose rows are all filtered out
-  document.querySelectorAll('#idPrecContent .prec-grp').forEach(grp => {
+  document.querySelectorAll('#idPrecContent .pg-part, #idPrecContent .prec-grp').forEach(grp => {
     const any = grp.querySelector('.prec-row:not(.hide)');
     grp.classList.toggle('hide', !any);
   });
 
-  // Divider and legend only make sense in the unfiltered view
-  const div = document.querySelector('#idPrecContent .prec-divider-not-ok');
-  const leg = document.querySelector('#idPrecContent .prec-legend');
-  const bcx = document.getElementById('precBcxAlert');
-  if (div) div.classList.toggle('hide', tokens.length > 0);
-  if (leg) leg.classList.toggle('hide', tokens.length > 0);
   // keep the bacteremia alert up whenever the user is searching blood cultures
+  const bcx = document.getElementById('precBcxAlert');
   if (bcx) bcx.classList.toggle('hide', tokens.length > 0 && !/blood|bacter|cultur|bcx|sepsis/.test(q));
 
   const noHit = document.getElementById('precNoHit');
@@ -3578,24 +3502,7 @@ function precFilter(val) {
   if (count) count.textContent = tokens.length
     ? shown + (shown === 1 ? ' organism matches' : ' organisms match')
     : rows.length + ' organisms \u00b7 type to filter';
-
-  // Keep chip state in sync when the user types manually
-  const cur = document.getElementById('precSearch');
-  document.querySelectorAll('#idPrecContent .prec-chip').forEach(c => {
-    c.classList.toggle('on', cur && cur.value.toLowerCase() === c.textContent.toLowerCase());
-  });
 }
-
-/* Chip tap: apply, or toggle off if already active */
-function precChip(el, term) {
-  const inp = document.getElementById('precSearch');
-  if (!inp) return;
-  const already = inp.value.toLowerCase() === term.toLowerCase();
-  inp.value = already ? '' : term;
-  precFilter(inp.value);
-  document.getElementById('idPrecContent').scrollIntoView({ block:'start', behavior:'smooth' });
-}
-
 
 /* ═════════════════════════════════════════════════════
    MDRO 1-YEAR RULE LOOKUP
