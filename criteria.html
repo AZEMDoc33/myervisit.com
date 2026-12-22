@@ -73,7 +73,7 @@ html[data-theme="light"] {
   --border-2:    rgba(30,20,10,0.16);
   --text:        #19160F;
   --text-2:      #6A6358;
-  --text-3:      #A49D92;
+  --text-3:      #746C61;
   --shadow-sm:   0 1px 2px rgba(0,0,0,0.05), 0 2px 8px rgba(0,0,0,0.04);
   --shadow-md:   0 2px 6px rgba(0,0,0,0.07), 0 6px 20px rgba(0,0,0,0.05);
   --shadow-lg:   0 4px 12px rgba(0,0,0,0.09), 0 14px 36px rgba(0,0,0,0.06);
@@ -108,8 +108,8 @@ html[data-theme="dark"] {
   --border:      rgba(255,240,210,0.09);
   --border-2:    rgba(255,240,210,0.17);
   --text:        #EAE4D8;
-  --text-2:      #9E9488;
-  --text-3:      #64594E;
+  --text-2:      #ADA396;
+  --text-3:      #998E81;
   --shadow-sm:   0 1px 3px rgba(0,0,0,0.30), 0 2px 8px rgba(0,0,0,0.20);
   --shadow-md:   0 2px 8px rgba(0,0,0,0.36), 0 6px 20px rgba(0,0,0,0.24);
   --shadow-lg:   0 4px 14px rgba(0,0,0,0.40), 0 14px 36px rgba(0,0,0,0.26);
@@ -117,14 +117,14 @@ html[data-theme="dark"] {
   --emoji-bg:    #2C2820;
   --emoji-sh:    0 2px 8px rgba(0,0,0,0.40), inset 0 1px 0 rgba(255,255,255,0.06);
   --ip:          #E06060;
-  --ip-dim:      #C04040;
+  --ip-dim:      #F5928B;
   --ip-bg:       rgba(180,40,40,0.16);
   --ip-border:   rgba(180,40,40,0.28);
   --obs:         #D4A030;
-  --obs-dim:     #B08020;
+  --obs-dim:     #E0B24C;
   --obs-bg:      rgba(180,130,20,0.16);
   --obs-border:  rgba(180,130,20,0.28);
-  --bgmc:        #5A90D8;
+  --bgmc:        #7FAEEA;
   --bgmc-bg:     rgba(60,100,200,0.16);
   --bgmc-border: rgba(60,100,200,0.28);
   --accent:      #6AA0E0;
@@ -1596,6 +1596,39 @@ body .prec-link-btn:active, body .dx-breadcrumb:active, body .calc-row:active, b
   .calc-overlay.closing .calc-sheet { animation-name: gwFadeOut; }
 }
 
+/* v2.3 cards, tree, dark mode */
+.crit-card.ip .crit-header { background: var(--ip-bg); }
+.crit-card.obs .crit-header { background: var(--obs-bg); }
+.crit-card .crit-title { font-size: 14px; letter-spacing: 0.03em; }
+.crit-card .crit-aux { font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--text-2); }
+.crit-card .crit-list li { font-size: 15px; }
+.crit-intro { font-size: 15px; line-height: 1.5; margin-bottom: 10px; }
+.oou-check {
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  width: 100%; min-height: 46px; margin-top: 4px;
+  background: none; border: 0; cursor: pointer;
+  font-family: inherit; font-size: 14px; font-weight: 600; color: var(--text-2);
+}
+.oou-check svg { width: 15px; height: 15px; }
+.empty-acts { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+.empty-acts .chip { font-family: inherit; min-height: 44px; font-size: 14px; }
+.search-input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+.prec-search { font-size: 16px !important; color: var(--text) !important; background: var(--surface) !important; border-color: var(--border-2) !important; }
+.prec-search::placeholder { color: var(--text-2); opacity: 1; }
+.prec-hitcount, .prec-nohit { color: var(--text-2) !important; }
+html[data-theme="dark"] .prec-bcx-alert { background: var(--ip-bg); border-color: #7A3A36; }
+html[data-theme="dark"] .prec-bcx-title { color: var(--ip-dim); }
+html[data-theme="dark"] .prec-bcx-body { color: var(--text); }
+html[data-theme="dark"] .dtree-b.ok strong, html[data-theme="dark"] .dtree-result strong { color: #7FD0A0; }
+.dtree-more { display: none; margin: 11px 0 0 37px; font-size: 13px; line-height: 1.5; color: var(--text-2); }
+.dtree-more p + p { margin-top: 8px; }
+.dtree-more strong { color: var(--text); }
+.dtree.stepmode .dtree-start, .dtree.stepmode .dtree-start + .dtree-arrow { display: none; }
+.dtree.stepmode .is-current .dtree-more { display: block; }
+.dtree.stepmode .is-current .dtree-b:not(.warn) .dtree-why { display: none; }
+.dtree.stepmode .is-current .dtree-b { min-height: 48px; }
+.dtree.stepmode .is-current .dtree-b:not(.warn) { display: flex; align-items: center; }
+
 /* Home, v2.3: everything on one phone screen */
 #view-home { margin-top: -10px; }
 .hero { padding: 4px 4px 10px; }
@@ -1728,9 +1761,7 @@ html[data-theme="dark"] .search-input { background: var(--surface); animation: n
       </button>
       <button class="hdr-btn" id="homeBtn" hidden onclick="goHome()" aria-label="Home" title="Go to main menu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="3" y1="12" x2="21" y2="12"/>
-          <line x1="3" y1="6"  x2="21" y2="6"/>
-          <line x1="3" y1="18" x2="21" y2="18"/>
+          <path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M10 20v-5.5h4V20"/>
         </svg>
       </button>
     </div>
@@ -1965,7 +1996,9 @@ const DX = [
   { id:'cholecystitis', name:'Gallbladder / Cholecystitis', cat:'gi',
     ip:['Acute Cholangitis: Fever + CRP >1 mg/dL + WBC >10,000 or <4,000 + CBD disease evidence (total bili ≥2 mg/dL, LFTs >1.5× ULN, or biliary dilation on imaging)',
         'Acute Cholecystitis: Persistent fever ≥100.5°F, confirmed CBD stone, or known bacteremia'],
-    obs:'Suspected cholangitis, cholecystitis, or CBD stone awaiting further imaging (MRCP). Vomiting despite ED care. Persistent biliary colic.',
+    obs:{ items:['Suspected cholangitis, cholecystitis, or CBD stone awaiting further imaging (MRCP).',
+        'Vomiting despite ED care.',
+        'Persistent biliary colic.'] },
     notes:null, alwaysIP:false, flags:[] },
   { id:'liver-cirrhosis', name:'Liver / Cirrhosis', cat:'gi',
     ip:['Acute Liver Failure: No known chronic liver disease + acute liver disease <26 weeks + INR ≥1.5 (liver-related, not vitamin K deficiency) + hepatic encephalopathy of any degree',
@@ -2006,7 +2039,13 @@ const DX = [
         'Anemia with: AMS, acute CHF, MI, dyspnea at rest, syncope, peripheral ischemia, or AKI >2× baseline — AND transfusion/volume in obs inappropriate or ineffective',
         'Gastric outlet obstruction or bowel perforation (free air)',
         'Inability to maintain PO requiring IV fluids beyond obs'],
-    obs:'Vital sign abnormality. Active/suspected bleeding pending endoscopy. Suspected variceal bleeding (e.g., cirrhosis) — stable, not requiring vasoactive medications like octreotide. Coagulopathy with short-term bleed risk. Symptomatic anemia. Orthostatic hypotension. Unclear ability to maintain PO.',
+    obs:{ items:['Vital sign abnormality.',
+        'Active/suspected bleeding pending endoscopy.',
+        'Suspected variceal bleeding (e.g., cirrhosis) — stable, not requiring vasoactive medications like octreotide.',
+        'Coagulopathy with short-term bleed risk.',
+        'Symptomatic anemia.',
+        'Orthostatic hypotension.',
+        'Unclear ability to maintain PO.'] },
     notes:null, alwaysIP:false, flags:[] },
 
   /* OOU placement card. Shows under GI and Infectious Disease (alsoCat). */
@@ -2039,8 +2078,7 @@ const DX = [
         'AICD fired >1× in past 24 hours'],
     obs:null, notes:null, alwaysIP:false, flags:[] },
   { id:'chest-pain', name:'Chest Pain / ACS Rule Out', cat:'cardio',
-    ip:['High-risk patient + persistent chest pain + positive troponin or delta troponin >5 ng/L: consult Cardiology BEFORE speaking with OOU — may require transfer',
-        'HEART score \u22657 (high risk) \u2014 <a class="calc-link" href="#" onclick="event.preventDefault();openCalc(\'heart\')">HEART Calculator \u2192</a>'],
+    ip:['HEART score \u22657 (high risk) \u2014 <a class="calc-link" href="#" onclick="event.preventDefault();openCalc(\'heart\')">HEART Calculator \u2192</a>'],
     obs:null,
     notesLabel:'HEART Score Risk Stratification',
     notes:'HEART 0\u20133 = low risk (MACE 0.9\u20131.7%) \u2014 consider discharge with follow-up. 4\u20136 = moderate (MACE 12\u201316.6%) \u2014 observation. \u22657 = high (MACE 50\u201365%) \u2014 consult Cardiology. <a class="calc-link" href="#" onclick="event.preventDefault();openCalc(\'heart\')">Open HEART Calculator \u2192</a>',
@@ -2058,8 +2096,9 @@ const DX = [
         'Tachypnea that persists despite observation care',
         'Dyspnea above baseline persisting despite observation care',
         'New creatinine elevation (GFR <50% of baseline)'],
-    obs:null,
-    notes:'New onset CHF is NOT an inpatient diagnosis by itself. Bilateral pulmonary edema does not equal inpatient — it must be severe pulmonary edema meeting criteria above.',
+    obs:{ items:['New onset CHF is NOT an inpatient diagnosis by itself.',
+        'Bilateral pulmonary edema does not equal inpatient. It must be severe pulmonary edema meeting the criteria below.'] },
+    notes:null,
     alwaysIP:false, flags:[] },
   { id:'dvt', name:'DVT', cat:'cardio',
     ip:['High risk for hemorrhage upon anticoagulation initiation',
@@ -2168,7 +2207,7 @@ const DX = [
     ip:['Neutropenic fever WITH another inpatient-level criterion (e.g., hemodynamic instability, acute renal failure, hypoxia, severe sepsis)'],
     obs:null, notes:null, alwaysIP:false,
     oou:{ lists:[   // no title = no verdict box at the top
-      { tone:'obs', label:'Observation status', aux:'', items:[
+      { tone:'obs', label:'Observation', aux:'', items:[
         '<strong>Stable neutropenic fever</strong> with no identified source is observation status.',
         '<strong>Needs a private room.</strong>'] }
     ] },
@@ -2201,7 +2240,8 @@ const DX = [
         'AMS persisting after glucose correction',
         'Massive or intentional insulin overdose',
         'Underlying etiology requiring inpatient care (sepsis, adrenal insufficiency, liver failure)'],
-    obs:'Sulfonylurea ingestion (glipizide, glyburide, glimepiride) or long-acting insulin = observation MINIMUM due to delayed recurrence risk up to 24 hours. Short-acting insulin without recurrence + tolerating PO + stable glucose = consider discharge.',
+    obs:{ items:['Sulfonylurea ingestion (glipizide, glyburide, glimepiride) or long-acting insulin = observation MINIMUM due to delayed recurrence risk up to 24 hours.',
+        'Short-acting insulin without recurrence + tolerating PO + stable glucose = consider discharge.'] },
     notesLabel:'Sulfonylurea Pearls',
     notes:'Consider octreotide for recurrent sulfonylurea-induced hypoglycemia. Check renal function: reduced clearance of insulin and sulfonylureas prolongs hypoglycemia risk.',
     alwaysIP:false,
@@ -2231,7 +2271,8 @@ const DX = [
         'Prolonged IV antibiotics required',
         'Probable bone biopsy needed',
         'Podiatry or surgical intervention required'],
-    obs:'Uncertain diagnosis + stable + no purulent drainage + workup pending (MRI). Consult podiatry before placing in OOU.',
+    obs:{ items:['Uncertain diagnosis + stable + no purulent drainage + workup pending (MRI).',
+        'Consult podiatry before placing in OOU.'] },
     notes:null,
     alwaysIP:false, flags:[] },
   { id:'picc-cvc', name:'PICC / CVC Infection', cat:'id',
@@ -2304,7 +2345,14 @@ const DX = [
         'Persistent AMS (does not return to baseline)',
         'New focal neurologic deficit (postictal)',
         'Severe metabolic derangements'],
-    obs:'Single, self-limited seizure (<5 min) + returned to baseline mental status + normal neurologic exam + no trauma from seizure + reassuring labs + no CNS infection/mass/bleed/withdrawal concern + tolerating oral meds + anticipated discharge within 24 hours (post-EEG or med adjustment).',
+    obs:{ aux:'all of these', items:['Single, self-limited seizure (<5 min)',
+        'Returned to baseline mental status',
+        'Normal neurologic exam',
+        'No trauma from seizure',
+        'Reassuring labs',
+        'No CNS infection/mass/bleed/withdrawal concern',
+        'Tolerating oral meds',
+        'Anticipated discharge within 24 hours (post-EEG or med adjustment)'] },
     notes:null, alwaysIP:false, flags:[] },
   { id:'tia', name:'TIA', cat:'neuro',
     ip:['Persistent or recurrent neurologic deficit (excluding isolated paresthesias/sensory symptoms or isolated vertigo)',
@@ -2453,7 +2501,10 @@ const DX = [
     obs:null, notes:null, alwaysIP:false, flags:[] },
   { id:'non-op-fracture', name:'Non-Operative Fractures', cat:'trauma',
     ip:[],
-    obs:'Elderly or medically fragile patients with non-operative injury (pelvic or extremity fracture) who CANNOT ambulate — appropriate for observation when ANY of the following apply:\n• Inability to safely bear weight or mobilize (requires nursing support, pain control, PT)\n• Aggressive non-oral pain management requiring frequent reassessment and titration\n• Daily multidisciplinary evaluations required (physician, orthopedics, PT/OT)\n• PT trials for mobilization extending beyond 24 hours',
+    obs:{ intro:'Elderly or medically fragile patients with non-operative injury (pelvic or extremity fracture) who CANNOT ambulate — appropriate for observation when ANY of the following apply:', items:['Inability to safely bear weight or mobilize (requires nursing support, pain control, PT)',
+        'Aggressive non-oral pain management requiring frequent reassessment and titration',
+        'Daily multidisciplinary evaluations required (physician, orthopedics, PT/OT)',
+        'PT trials for mobilization extending beyond 24 hours'] },
     notes:'Medicare SNF coverage requires a 3-day qualifying inpatient stay. Time in observation does NOT count. Upgrade to inpatient if ≥2 midnight stay expected and patient meets MCG inpatient criteria.',
     alwaysIP:false, flags:[] },
 ];
@@ -2468,7 +2519,7 @@ const SEARCH_ALIASES = {
   'lower-gi-bleed': ['gi bleed', 'gib', 'rectal bleeding', 'hematochezia', 'melena', 'brbpr', 'anemia', 'hemorrhoid bleeding', 'lgib', 'bloody stool'],
   'upper-gi-bleed': ['gi bleed', 'gib', 'melena', 'hematemesis', 'variceal bleed', 'octreotide', 'anemia', 'hematemisis', 'ugib', 'coffee ground', 'vomiting blood'],
   'pancreatitis': ['lipase', 'epigastric pain', 'abdominal pain', 'vomiting', 'nausea', 'pancreatitus', 'pancriatitis', 'pancreatits', 'pancreas'],
-  'afib': ['atrial fib', 'af', 'rvr', 'rapid ventricular response', 'tachycardia', 'palpitations', 'a fib', 'atrial fibrilation', 'afib rvr', 'fibrillation', 'irregular heart'],
+  'afib': ['af rvr', 'atrial fib', 'af', 'rvr', 'rapid ventricular response', 'tachycardia', 'palpitations', 'a fib', 'atrial fibrilation', 'afib rvr', 'fibrillation', 'irregular heart'],
   'chest-pain': ['cp', 'acs', 'rule out acs', 'mi', 'myocardial infarction', 'nstemi', 'stemi', 'troponin', 'ekg', 'ecg', 'heart score', 'heart attack', 'chest pressure', 'unstable angina', 'troponin elevation'],
   'chf': ['heart failure', 'congestive heart failure', 'fluid overload', 'pulmonary edema', 'dyspnea', 'shortness of breath', 'sob', 'hypoxia', 'oxygen', 'hart failure', 'chf exacerbation', 'volume overload', 'bnp', 'edema'],
   'dvt': ['deep vein thrombosis', 'leg swelling', 'anticoagulation', 'blood clot', 'deep venous thrombosis', 'thrombus', 'clot leg'],
@@ -2488,7 +2539,7 @@ const SEARCH_ALIASES = {
   'picc-cvc': ['central line infection', 'line infection', 'port infection', 'catheter infection', 'bacteremia', 'picc line', 'clabsi', 'central line'],
   'sepsis': ['sirs', 'septic shock', 'infection', 'fever', 'lactate', 'tachycardia', 'tachypnea', 'hypotension', 'bacteremia', 'sepis', 'septis', 'sirs criteria', 'source unclear'],
   'septic-arthritis': ['joint infection', 'hot joint', 'septic joint', 'fever', 'septic athritis', 'infected joint', 'arthrocentesis'],
-  'uti': ['pyelo', 'pyelonephritis', 'urinary tract infection', 'urosepsis', 'flank pain', 'fever', 'vomiting', 'pylonephritis', 'pyelonephritus', 'pyleonephritis', 'urinary infection', 'dysuria', 'perinephric'],
+  'uti': ['uti', 'pyelo', 'pyelonephritis', 'urinary tract infection', 'urosepsis', 'flank pain', 'fever', 'vomiting', 'pylonephritis', 'pyelonephritus', 'pyleonephritis', 'urinary infection', 'dysuria', 'perinephric'],
   'seizure': ['new seizure', 'status epilepticus', 'antiepileptic', 'ams', 'seziure', 'siezure', 'seizer', 'convulsion', 'epilepsy', 'postictal'],
   'tia': ['stroke', 'cva', 'weakness', 'aphasia', 'facial droop', 'neuro deficit', 'dizziness', 'vertigo', 'transient ischemic attack', 'mini stroke', 'abcd2', 'ministroke'],
   'hyperemesis': ['pregnancy', 'vomiting', 'dehydration', 'nausea', 'hypermesis', 'hyperemsis', 'morning sickness severe'],
@@ -2503,14 +2554,14 @@ const SEARCH_ALIASES = {
   'kidney-stone': ['renal colic', 'ureteral stone', 'ureterolithiasis', 'hydronephrosis', 'flank pain', 'urosepsis', 'nephrolithiasis', 'nephrolithias', 'kidney stones', 'renal stone', 'uroliths'],
   'hemodialysis': ['dialysis', 'esrd', 'hyperkalemia', 'fluid overload', 'pulmonary edema', 'hypoxia', 'uremia', 'dialisis', 'dyalisis', 'missed dialysis', 'hd'],
   'urinary-retention': ['hematuria', 'gross hematuria', 'bladder irrigation', 'continuous bladder irrigation', 'cbi', 'bladder outlet obstruction', 'boo', 'clot retention', 'clots', 'urinary retention', 'retention', 'foley', '3-way catheter', 'three way catheter', 'murphy drip', 'cant urinate', 'unable to void', 'hematurea', 'hematura', 'blood in urine', 'bph'],
-  'hyponatremia': ['na', 'sodium', 'low sodium', 'hyponatermia', 'sodium 125', 'siadh'],
-  'hypernatremia': ['na', 'sodium', 'high sodium', 'hypernatermia', 'dehydration sodium'],
-  'hypokalemia': ['k', 'potassium', 'hypo k', 'low potassium', 'hypokalemea', 'potassium low', 'k low'],
-  'hyperkalemia': ['k', 'potassium', 'hyper k', 'high potassium', 'hyperkalemea', 'peaked t waves', 'k high'],
-  'hypocalcemia': ['ca', 'calcium', 'low calcium', 'hypocalcemea'],
-  'hypercalcemia': ['ca', 'calcium', 'high calcium', 'hypercalcemea', 'malignancy calcium'],
-  'hypomagnesemia': ['mg', 'mag', 'magnesium', 'low magnesium', 'low mag', 'hypomag'],
-  'hypermagnesemia': ['mg', 'mag', 'magnesium', 'high magnesium', 'high mag', 'hypermag'],
+  'hyponatremia': ['low na', 'low sodium', 'hypona', 'hypo na', 'na', 'sodium', 'low sodium', 'hyponatermia', 'sodium 125', 'siadh'],
+  'hypernatremia': ['high na', 'high sodium', 'hyperna', 'hyper na', 'na', 'sodium', 'high sodium', 'hypernatermia', 'dehydration sodium'],
+  'hypokalemia': ['low k', 'low potassium', 'hypok', 'hypo k', 'k', 'potassium', 'hypo k', 'low potassium', 'hypokalemea', 'potassium low', 'k low'],
+  'hyperkalemia': ['high k', 'high potassium', 'hyperk', 'hyper k', 'k', 'potassium', 'hyper k', 'high potassium', 'hyperkalemea', 'peaked t waves', 'k high'],
+  'hypocalcemia': ['low ca', 'low calcium', 'hypoca', 'hypo ca', 'ca', 'calcium', 'low calcium', 'hypocalcemea'],
+  'hypercalcemia': ['high ca', 'high calcium', 'hyperca', 'hyper ca', 'ca', 'calcium', 'high calcium', 'hypercalcemea', 'malignancy calcium'],
+  'hypomagnesemia': ['low mg', 'low mag', 'low magnesium', 'hypomg', 'hypo mg', 'mg', 'mag', 'magnesium', 'low magnesium', 'low mag', 'hypomag'],
+  'hypermagnesemia': ['high mg', 'high mag', 'high magnesium', 'hypermg', 'hyper mg', 'mg', 'mag', 'magnesium', 'high magnesium', 'high mag', 'hypermag'],
   'rhabdomyolysis': ['rhabdo', 'rabdo', 'ck elevation', 'creatine kinase', 'muscle breakdown'],
   'hypoglycemia': ['low blood sugar', 'low glucose', 'hypoglycemea', 'sulfonylurea', 'glipizide', 'glyburide', 'glimepiride', 'insulin overdose', 'd50', 'd10'],
   'alcohol-withdrawal': ['etoh', 'etoh withdrawal', 'withdrawal', 'withdraw', 'dts', 'delirium tremens', 'ciwa', 'ciwa ar', 'detox', 'alchohol', 'achohol', 'alcohal', 'drinking', 'librium', 'phenobarbital'],
@@ -2595,7 +2646,7 @@ const SPECIAL_SEARCH = [
     name: 'Contact Precautions / Isolation',
     cat: 'id',
     badge: 'BGMC',
-    aliases: ['isolation', 'contact', 'precautions', 'private room', 'c diff', 'c-diff', 'clostridioides', 'covid', 'rsv', 'influenza', 'mdro', 'vre', 'cre', 'c auris', 'mrsa'],
+    aliases: ['isolation', 'contact', 'precautions', 'private room', 'mdro'],
     action: showIDPrecautions
   },
   {
@@ -2603,7 +2654,8 @@ const SPECIAL_SEARCH = [
     name: 'Not Appropriate for OOU',
     cat: 'id',
     badge: 'BGMC',
-    aliases: ['oou exclusions', 'snf', 'skilled nursing', 'placement', 'psych', 'behavioral health', 'pregnant', 'pediatric', 'neutropenia', 'intoxicated', 'tpn', 'total parenteral nutrition', 'parenteral nutrition', 'wound vac', 'wound vacuum', 'npwt', 'negative pressure wound therapy'],
+    aliases: ['oou exclusions', 'snf', 'skilled nursing', 'placement', 'psych', 'behavioral health', 'pregnant', 'pediatric', 'neutropenia', 'intoxicated', 'tpn', 'total parenteral nutrition', 'parenteral nutrition', 'wound vac', 'wound vacuum', 'npwt', 'negative pressure wound therapy', 'exclusions', 'oou', 'sitter', 'sitters', '1 to 1', 'one to one', 'combative', 'aggressive', 'agitated', 'peds'],
+    extra: [...OOU_EXCL, ...OOU_NOTES],   // every exclusion is searchable word for word
     action: showOOU
   }
 ];
@@ -2614,7 +2666,8 @@ function cleanSearchText(value) {
     .replace(/[≥]/g, '>=')
     .replace(/[≤]/g, '<=')
     .replace(/[×]/g, 'x')
-    .toLowerCase();
+    .toLowerCase()
+    .replace(/[^a-z0-9<>=%₂²]+/g, ' ').replace(/\bcdiff\b/g, 'c diff').trim();   // "C. diff", "C-diff" and "cdiff" are one term
 }
 function searchTextForDx(d) {
   const c = catById(d.cat)?.label || '';
@@ -2625,14 +2678,14 @@ function searchTextForDx(d) {
     ...(SEARCH_ALIASES[d.id] || []),
     ...(d.ip || []),
     ...(d.ipGroups ? d.ipGroups.flatMap(g => [g.label, ...g.items]) : []),
-    d.obs,
+    ...(d.obs ? (typeof d.obs === 'string' ? [d.obs] : [d.obs.intro, ...d.obs.items]) : []),
     d.notesRaw || d.notes,
     ...(d.flags || [])
   ].filter(Boolean).join(' '));
 }
 function searchTextForSpecial(item) {
   const c = catById(item.cat)?.label || '';
-  return cleanSearchText([item.name, item.id.replace(/-/g, ' '), c, ...(item.aliases || [])].join(' '));
+  return cleanSearchText([item.name, item.id.replace(/-/g, ' '), c, ...(item.aliases || []), ...(item.extra || [])].join(' '));
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -2841,12 +2894,12 @@ function renderCategory(catId, push=true) {
     const badges = [];
     if (d.alwaysIP) badges.push('<span class="sr-badge ip">Always IP</span>');
     if (d.flags&&d.flags.length) badges.push('<span class="sr-badge bgmc">BGMC</span>');
-    const meta = badges.length ? badges.join(' ') : `<span>${escHTML(c.label)}</span>`;
+    const meta = badges.length ? badges.join(' ') : '';
     html += `<div class="sr-item" style="--cat-color:${c.color}" onclick="renderDx('${d.id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();renderDx('${d.id}')}">
       <div class="sr-emoji">${c.emoji}</div>
       <div class="sr-body">
         <div class="sr-name">${escHTML(d.name)}</div>
-        <div class="sr-meta">${meta}</div>
+        ${meta ? `<div class="sr-meta">${meta}</div>` : ''}
       </div>
       <div class="sr-arrow">${svg('chevR')}</div>
     </div>`;
@@ -2888,18 +2941,11 @@ function renderDx(dxId, push=true) {
     vCls='oou-ok'; vIco='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
     vTitle=d.oou.title; vSub=d.oou.sub;
   } else if (!hasIP) {
-    vCls='obs-eligible'; vIco=svg('half',2);
-    vTitle='Observation-Appropriate'; vSub='Listed criteria support observation placement.';
+    vCls='';
   } else if (d.alwaysIP) {
     vCls='always-ip'; vIco=svg('bang',2.5);
     vTitle='Always Meets Inpatient'; vSub='Direct admit — OOU is not appropriate.';
-  } else if (d.obs) {
-    vCls='obs-eligible'; vIco=svg('half',2);
-    vTitle='Observation-Eligible'; vSub='Upgrade to inpatient if any criteria below.';
-  } else {
-    vCls='ip-if'; vIco=svg('arrowUp',2.5);
-    vTitle='Inpatient if Any Criteria Below'; vSub='Otherwise appropriate for observation.';
-  }
+  } else vCls='';   // no banner: the Inpatient and Observation cards speak for themselves
 
   let html = `<div class="dx-head">
     <div class="dx-top">
@@ -2911,7 +2957,7 @@ function renderDx(dxId, push=true) {
     </div>
     <h1 class="dx-name">${escHTML(d.name)}</h1>
   </div>`;
-  if (!d.oou || d.oou.title) html += `<div class="verdict ${vCls}">
+  if (vCls && (!d.oou || d.oou.title)) html += `<div class="verdict ${vCls}">
     <div class="verdict-ico">${vIco}</div>
     <div class="verdict-txt">${vTitle}<span class="verdict-sub">${vSub}</span></div>
   </div>`;
@@ -2934,12 +2980,24 @@ function renderDx(dxId, push=true) {
     </div>`;
   });
 
-  // Inpatient criteria (skip if empty)
-  if (hasIP) {
-  html += `<div class="crit-card">
+  // Observation: only on the few cards where it needs spelling out
+  if (d.obs) {
+    const o = typeof d.obs === 'string' ? { items:[d.obs] } : d.obs;
+    html += `<div class="crit-card obs">
+      <div class="crit-header">
+        <div class="crit-title"><span class="crit-dot"></span>Observation</div>
+        <div class="crit-aux">${o.aux || ''}</div>
+      </div>
+      <div class="crit-body">${o.intro ? `<p class="crit-intro">${escHTML(o.intro)}</p>` : ''}<ul class="crit-list">${o.items.map(i => `<li>${markThresholds(i)}</li>`).join('')}</ul></div>
+    </div>`;
+  }
+
+  // Inpatient criteria (skip if empty). Anything that does not meet these is observation.
+  if (hasIP && !(d.alwaysIP && d.ip.length === 1 && /^Always meets/i.test(d.ip[0]))) {   // the banner already says it
+  html += `<div class="crit-card ip">
     <div class="crit-header">
-      <div class="crit-title"><span class="crit-dot"></span>Inpatient Criteria</div>
-      <div class="crit-aux">any of the following</div>
+      <div class="crit-title"><span class="crit-dot"></span>Inpatient</div>
+      <div class="crit-aux">if any of these</div>
     </div>
     <div class="crit-body">`;
   if (d.ip && d.ip.length > 0) {
@@ -2955,16 +3013,6 @@ function renderDx(dxId, push=true) {
   html += `</div></div>`;
   } // end hasIP check
 
-  if (d.obs) {
-    html += `<div class="expand-card" id="obsCard">
-      <button class="expand-btn obs-btn" onclick="tog('obsCard')">
-        <div class="exp-ico">🕐</div>
-        <div class="expand-label">${d.obsLabel || 'When Observation is Appropriate'}</div>
-        <div class="expand-chev">${svg('chevDn')}</div>
-      </button>
-      <div class="expand-body"><div class="expand-body-inner">${escHTML(d.obs)}</div></div>
-    </div>`;
-  }
   if (d.notes) {
     html += `<div class="expand-card" id="noteCard">
       <button class="expand-btn note-btn" onclick="tog('noteCard')">
@@ -2975,6 +3023,8 @@ function renderDx(dxId, push=true) {
       <div class="expand-body"><div class="expand-body-inner">${d.notesRaw ? d.notes : escHTML(d.notes)}</div></div>
     </div>`;
   }
+
+  if (!d.alwaysIP && !(d.oou && d.oou.title)) html += `<button class="oou-check" onclick="showOOU()"><span aria-hidden="true">⚠️</span>Going to the OOU? Check exclusions ${svg('chevR')}</button>`;
 
   stagger(document.getElementById('dxContent'), html);
   showView('diagnosis');
@@ -3064,35 +3114,42 @@ function onSearch(val) {
   wrap.classList.add('has-query');
   browse.hidden = true; panel.hidden = false;
 
-  const q = val.toLowerCase().trim();
+  const q = cleanSearchText(val);
   if (!SEARCH_INDEX) buildSearchIndex();
-  /* 1 to 2 letters (PE, K, Na): only names and aliases that START with it,
-     otherwise "pe" also hits "persistent", "hypertension" and 40 others. */
-  let found = q.length <= 2 ? SEARCH_INDEX.filter(e => e.names.includes(' ' + q)) : [];
-  if (!found.length) found = SEARCH_INDEX.filter(e => e.text.includes(q));
-  const exact = d => (SEARCH_ALIASES[d.id] || d.aliases || []).some(t => cleanSearchText(t) === q) || d.name.toLowerCase() === q || d.id === q;
-  let hits = found.map(e => e.item).sort((a,b) => {
-    const ea = exact(a), eb = exact(b);          // the term itself always beats a partial match
-    if (ea !== eb) return ea ? -1 : 1;
-    const as=a.name.toLowerCase().startsWith(q), bs=b.name.toLowerCase().startsWith(q);
-    if (as&&!bs) return -1; if (!as&&bs) return 1;
-    const aa = (SEARCH_ALIASES[a.id] || a.aliases || []).some(term => cleanSearchText(term).startsWith(q));
-    const ba = (SEARCH_ALIASES[b.id] || b.aliases || []).some(term => cleanSearchText(term).startsWith(q));
-    if (aa&&!ba) return -1; if (!aa&&ba) return 1;
-    return a.name.localeCompare(b.name);
-  });
+  /* Rank: the term itself, then names, then aliases, then a mention inside the
+     criteria. 1 to 2 letters (PE, K, Na) match names and aliases only. */
+  const rank = e => {
+    if (!q) return 9;
+    if (e.exact.has(q)) return 0;
+    if ((' ' + e.name).includes(' ' + q)) return 1;
+    if (e.names.includes(' ' + q)) return 2;
+    if (q.length <= 2) return 9;
+    if (e.names.includes(q)) return 3;
+    return e.text.includes(q) ? 4 : 9;
+  };
+  const ranked = SEARCH_INDEX.map(e => ({ e, r: rank(e) })).filter(x => x.r < 9).sort((a,b) =>
+    a.r - b.r ||
+    b.e.name.startsWith(q) - a.e.name.startsWith(q) ||
+    [...b.e.exact].some(t => t.startsWith(q)) - [...a.e.exact].some(t => t.startsWith(q)) ||
+    !!a.e.item.special - !!b.e.item.special ||
+    a.e.item.name.localeCompare(b.e.item.name));
+  let hits = ranked.map(x => x.e.item);
 
   // Nothing matched exactly: fall back to closest spellings (typo tolerance)
   let fuzzy = false;
   if (!hits.length) { hits = fuzzyHits(q); fuzzy = hits.length > 0; }
 
-  state.results = hits; state.focusIdx = hits.length?0:-1;
+  // Enter opens the top card only when it is a real match. A guess or a passing
+  // mention has to be tapped, so a typo can never open the wrong diagnosis.
+  const sure = hits.length > 0 && !fuzzy && ranked[0].r <= 3;
+  state.results = hits; state.focusIdx = sure ? 0 : -1;
 
   if (!hits.length) {
     panel.innerHTML = `<div class="empty">
       <span class="empty-ico">🔍</span>
       <p>No matches for <strong>"${escHTML(val)}"</strong></p>
-      <p style="margin-top:6px;font-size:12px">Try a different spelling or browse categories.</p>
+      <p style="margin-top:6px;font-size:13px">Try a different spelling, or go to:</p>
+      <div class="empty-acts"><button class="chip" onclick="clearSearch()">All categories</button><button class="chip" onclick="showOOU()">⚠️ OOU Exclusions</button></div>
     </div>`; return;
   }
 
@@ -3106,7 +3163,7 @@ function onSearch(val) {
     if ((d.flags&&d.flags.length) || d.badge === 'BGMC') badges.push('<span class="sr-badge bgmc">BGMC</span>');
     if (d.badge === 'CALC') badges.push('<span class="sr-badge calc">Calculator</span>');
     const meta = `<span>${escHTML(c.label)}</span>${badges.length?' · '+badges.join(' '):''}`;
-    html += `<div class="sr-item ${i===0?'focused':''}" style="--cat-color:${c.color}"
+    html += `<div class="sr-item ${i===state.focusIdx?'focused':''}" style="--cat-color:${c.color}"
       data-idx="${i}" onclick="fromSearch('${d.id}', ${d.special ? 'true' : 'false'})" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();fromSearch('${d.id}', ${d.special ? 'true' : 'false'})}">
       <div class="sr-emoji">${d.emoji || c.emoji}</div>
       <div class="sr-body">
@@ -3122,12 +3179,12 @@ function onSearch(val) {
 function onSearchKey(e) {
   if (e.key==='ArrowDown'){e.preventDefault();moveFocus(1);}
   else if (e.key==='ArrowUp'){e.preventDefault();moveFocus(-1);}
-  else if (e.key==='Enter'){e.preventDefault();if(state.results[state.focusIdx])fromSearch(state.results[state.focusIdx].id, !!state.results[state.focusIdx].special);}
+  else if (e.key==='Enter'){e.preventDefault();if(state.results[state.focusIdx])fromSearch(state.results[state.focusIdx].id, !!state.results[state.focusIdx].special);else e.target.blur();}
   else if (e.key==='Escape'){e.preventDefault();clearSearch();e.target.blur();}
 }
 function moveFocus(dir) {
   if (!state.results.length) return;
-  state.focusIdx = (state.focusIdx+dir+state.results.length)%state.results.length;
+  state.focusIdx = state.focusIdx < 0 ? (dir > 0 ? 0 : state.results.length - 1) : (state.focusIdx+dir+state.results.length)%state.results.length;
   document.querySelectorAll('.sr-item').forEach(el=>{
     el.classList.toggle('focused', parseInt(el.dataset.idx)===state.focusIdx);
   });
@@ -3226,7 +3283,7 @@ PREC_ORGANISMS.forEach(([label, alias, term]) => {
     name: label + ' \u2014 Contact Precautions',
     cat: 'id',
     badge: 'BGMC',
-    aliases: alias.split(/\s+/).filter(Boolean),
+    aliases: [term, ...alias.split(/\s+/).filter(Boolean)],
     action: () => showIDPrecautions(term)
   });
 });
@@ -3572,17 +3629,7 @@ function showInfectionTree() {
     <div>
       <div class="oou-hero-label" style="color:var(--bgmc)">Infectious Disease</div>
       <div class="oou-hero-title">Presumed infection \u2014 OOU or inpatient?</div>
-      <div class="oou-hero-sub">Decision tree \u00b7 UTI quick reference \u00b7 Policy 118 v47</div>
-    </div>
-  </div>
-
-  <div class="prec-spec-note">
-    <div class="prec-spec-title">\u{1F9EB} &nbsp;Before you start: the rule follows the ORGANISM, not the specimen</div>
-    <div class="prec-spec-body">
-      Urine, wound, blood, sputum or a screening swab all count the same, and
-      <strong>colonization counts the same as infection</strong>. There is no &ldquo;it was only a urine culture&rdquo;
-      exception in Policy 118. Equally, a prior positive blood culture carries nothing forward unless the organism
-      is one of the six.
+      <div class="oou-hero-sub">Policy 118 v47</div>
     </div>
   </div>
 
@@ -3657,6 +3704,16 @@ function showInfectionTree() {
       otherwise meets observation criteria. A physician order is not required to start or stop transmission-based precautions.</div>
   </div>
   <button type="button" class="dtree-reset" onclick="treeReset(true)">\u21BA &nbsp;Start over</button>
+
+  <div class="prec-spec-note">
+    <div class="prec-spec-title">\u{1F9EB} &nbsp;The rule follows the ORGANISM, not the specimen</div>
+    <div class="prec-spec-body">
+      Urine, wound, blood, sputum or a screening swab all count the same, and
+      <strong>colonization counts the same as infection</strong>. There is no &ldquo;it was only a urine culture&rdquo;
+      exception in Policy 118. Equally, a prior positive blood culture carries nothing forward unless the organism
+      is one of the six.
+    </div>
+  </div>
 
   <div class="prec-section-hdr mdro">\u{1F9EA} &nbsp;UTI quick reference \u2014 urine organisms that BLOCK the OOU for 12 months</div>
   <div class="uti-tbl">${UTI_STOP.map(utiRow('stop')).join('')}</div>
@@ -4190,8 +4247,8 @@ document.addEventListener('keydown', e => {
 ════════════════════════════════════════════════════════ */
 
 /* Single place to change the "Last update" date shown on the home screen */
-const LAST_UPDATE = '12.21.2026';
-const APP_VERSION = '2.2';
+const LAST_UPDATE = '12.22.2026';
+const APP_VERSION = '2.3';
 document.querySelectorAll('[data-app-version]').forEach(el => { el.textContent = APP_VERSION; });
 document.querySelectorAll('[data-last-update]').forEach(el => { el.textContent = LAST_UPDATE; });
 
@@ -4247,19 +4304,17 @@ function searchWords(list) {
     .forEach(w => { if (w.length >= 3) out.add(w); });
   return [...out];
 }
-function searchNames(list) {
-  return ' ' + cleanSearchText(list.filter(Boolean).join(' ')).replace(/[^a-z0-9]+/g, ' ');
-}
 function buildSearchIndex() {
+  const entry = (item, aliases, text) => ({
+    item, text: ' ' + text + ' ', name: cleanSearchText(item.name),
+    exact: new Set([item.name, item.id.replace(/-/g, ' '), ...aliases].map(cleanSearchText)),
+    names: ' ' + [item.name, ...aliases].map(cleanSearchText).join(' '),
+    nameWords: searchWords([item.name]),
+    vocab: searchWords([item.name, item.id.replace(/-/g, ' '), ...aliases])
+  });
   SEARCH_INDEX = [
-    ...DX.map(d => ({
-      item: d, text: searchTextForDx(d), names: searchNames([d.name, ...(SEARCH_ALIASES[d.id] || [])]),
-      vocab: searchWords([d.name, d.id.replace(/-/g, ' '), ...(SEARCH_ALIASES[d.id] || [])])
-    })),
-    ...SPECIAL_SEARCH.map(s => ({
-      item: {...s, special:true}, text: searchTextForSpecial(s), names: searchNames([s.name, ...(s.aliases || [])]),
-      vocab: searchWords([s.name, ...(s.aliases || [])])
-    }))
+    ...DX.map(d => entry(d, SEARCH_ALIASES[d.id] || [], searchTextForDx(d))),
+    ...SPECIAL_SEARCH.map(s => entry({...s, special:true}, s.aliases || [], searchTextForSpecial(s)))
   ];
 }
 /* Edit distance that counts a swapped pair of letters as one typo */
@@ -4286,7 +4341,7 @@ function fuzzyHits(q) {
   for (const e of SEARCH_INDEX) {
     let total = 0, ok = true;
     for (const t of toks) {
-      if (e.text.includes(t)) continue;
+      if (e.names.includes(' ' + t)) continue;
       if (t.length < 4) { ok = false; break; }
       const max = t.length >= 8 ? 2 : 1;
       let best = 99;
@@ -4298,6 +4353,7 @@ function fuzzyHits(q) {
       }
       if (best > max) { ok = false; break; }
       total += best;
+      if (!e.nameWords.some(w => w[0] === t[0] && editDist(t, w) <= max)) total += 0.5;   // prefer the diagnosis itself over a card that only mentions it
     }
     if (ok) found.push({ item: e.item, d: total });
   }
@@ -4324,6 +4380,20 @@ function treeInit() {
       if (s.classList.contains('is-current') && b) treePick(q, b);
       else if (s.classList.contains('is-answered')) treeReopen(q);
     });
+    // Step mode: short buttons first, the reasoning right under them.
+    // Amber branches keep their caution inside the button.
+    const more = document.createElement('div'); more.className = 'dtree-more';
+    s.querySelectorAll('.dtree-b').forEach(b => {
+      const why = document.createElement('span'); why.className = 'dtree-why';
+      while (b.firstElementChild.nextSibling) why.appendChild(b.firstElementChild.nextSibling);
+      b.appendChild(why);
+      if (!b.classList.contains('warn') && why.textContent.trim().length > 40) {
+        const p = document.createElement('p');
+        p.innerHTML = '<strong>' + b.firstElementChild.innerHTML + '</strong> ' + why.innerHTML;
+        more.appendChild(p);
+      }
+    });
+    if (more.children.length) s.appendChild(more);
     s.querySelectorAll('.dtree-b').forEach(b => {
       b.addEventListener('keydown', e => {
         if ((e.key === 'Enter' || e.key === ' ') && treeMode === 'step' && s.classList.contains('is-current')) { e.preventDefault(); treePick(q, b); }
