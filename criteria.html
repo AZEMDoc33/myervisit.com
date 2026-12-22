@@ -892,6 +892,15 @@ html, body {
 }
 .verdict.obs-eligible .verdict-ico { background: var(--obs); color: white; }
 
+/* OOU placement cards (d.oou): green = okay for the OOU, red = not */
+.verdict.oou-ok { background:#EDF7F1; border-color:rgba(46,125,82,0.28); color:#1F5E3D; }
+.verdict.oou-ok .verdict-ico { background:#2E7D52; color:white; }
+.verdict.oou-ok .verdict-sub { font-size:13px; opacity:1; }
+.crit-card.go .crit-title { color:#1F5E3D; }
+.crit-card.go .crit-dot, .crit-card.go .crit-list li::before { background:#2E7D52; }
+html[data-theme="dark"] .verdict.oou-ok { background:rgba(46,125,82,0.18); border-color:rgba(95,186,131,0.32); color:#7FD0A0; }
+html[data-theme="dark"] .crit-card.go .crit-title { color:#7FD0A0; }
+
 /* BGMC alert */
 .bgmc-alert {
   display: flex; align-items: flex-start; gap: 11px;
@@ -2107,6 +2116,22 @@ const DX = [
     obs:'Vital sign abnormality. Active/suspected bleeding pending endoscopy. Suspected variceal bleeding (e.g., cirrhosis) — stable, not requiring vasoactive medications like octreotide. Coagulopathy with short-term bleed risk. Symptomatic anemia. Orthostatic hypotension. Unclear ability to maintain PO.',
     notes:null, alwaysIP:false, flags:[] },
 
+  /* OOU placement card. Shows under GI and Infectious Disease (alsoCat). */
+  { id:'infectious-diarrhea', name:'Diarrhea (Infectious)', cat:'gi', alsoCat:['id'],
+    ip:[], obs:null, notes:null, alwaysIP:false, flags:[],
+    oou:{ title:'OOU-Eligible Once C. diff Is Negative',
+      sub:'Wait for the result before placing in the OOU.',
+      lists:[
+        { tone:'go', label:'Okay for the OOU', aux:'all of the following', items:[
+          'C. diff has been ruled out',
+          'Patient has their own bathroom setup (own toilet or bedside commode)',
+          'Continent of stool'] },
+        { tone:'stop', label:'Not for the OOU', aux:'any of the following', items:[
+          'C. diff positive or still pending — <a class="calc-link" href="#" onclick="event.preventDefault();showIDPrecautions(\'cdiff\')">C. diff precautions →</a>',
+          'Incontinent of stool',
+          'No separate bathroom setup available'] }
+      ] } },
+
   /* ── Cardio ───────────────────────────────────────── */
   { id:'afib', name:'Atrial Fibrillation', cat:'cardio',
     ip:['Requires drip: diltiazem gtt, amiodarone gtt, or heparin gtt',
@@ -2231,6 +2256,21 @@ const DX = [
     obs:null,
     notes:'No specific ED medication threshold is required before admission. Admission is based on comprehensive assessment and unsuccessful attempt at adequate pain control in the ED or obs setting. Most patients should be initially placed in observation.',
     alwaysIP:false, flags:[] },
+  /* OOU placement card. Source: BGMC ED/OOU chemotherapy precautions handout. */
+  { id:'chemo-precautions', name:'Chemo Precautions (<48 Hours)', cat:'heme',
+    ip:[], obs:null, notes:null, alwaysIP:false, flags:[],
+    oou:{ title:'Safe to Go to the OOU',
+      sub:'Chemo in the last 48 hours is not a barrier. ANC &lt;1,000 still is.',
+      lists:[
+        { tone:'go', label:'What to consider', aux:'', items:[
+          '<strong>Not contagious.</strong> No isolation or private room needed. Precautions protect staff from drug residue in body fluids.',
+          '<strong>Shared bathroom is fine</strong> if continent and able to follow instructions: sit to urinate, close the lid, flush twice, wash hands.',
+          '<strong>Vomiting, diarrhea or incontinence:</strong> prioritize own toilet or bedside commode.',
+          '<strong>Routine care</strong> (vitals, exam, IV start, meds): standard precautions.',
+          '<strong>Body fluids or soiled linen:</strong> double gloves + impermeable gown. Splash risk: add a face shield, or goggles + mask. Then wash with soap and water, not just gel.',
+          '<strong>Longer than 48 hours:</strong> BCG = 7 days. Daily oral anticancer pills = as long as the patient takes them.',
+          '<strong>ANC &lt;1,000:</strong> separate rule, not OOU. <a class="calc-link" href="#" onclick="event.preventDefault();renderDx(\'neutropenia\')">Neutropenia →</a>'] }
+      ] } },
   { id:'neutropenia', name:'Neutropenia / Neutropenic Fever', cat:'heme',
     ip:['Neutropenic fever WITH another inpatient-level criterion (e.g., hemodynamic instability, acute renal failure, hypoxia, severe sepsis)'],
     obs:'Neutropenic fever WITHOUT an identified source and otherwise stable — observation status.',
@@ -2524,6 +2564,8 @@ const DX = [
 ];
 
 const SEARCH_ALIASES = {
+  'infectious-diarrhea': ['diarrhea', 'infectious diarrhea', 'gastroenteritis', 'loose stool', 'watery stool', 'c diff', 'c-diff', 'cdiff', 'c. diff', 'clostridioides', 'infectious colitis', 'campylobacter', 'salmonella', 'shigella', 'stool incontinence', 'diarhea', 'diarrea', 'diarrhoea'],
+  'chemo-precautions': ['chemo', 'chemotherapy', 'chemo precautions', 'chemo 48 hours', '48 hours', 'oncology', 'cancer', 'hazardous drug', 'antineoplastic', 'oral chemo', 'bcg'],
   'appendicitis': ['appy', 'rlq pain', 'right lower quadrant', 'abdominal pain', 'fever', 'appendecitis', 'apendicitis', 'appendisitis', 'appendix'],
   'bowel-obstruction': ['sbo', 'small bowel obstruction', 'ileus', 'ng tube', 'nasogastric tube', 'vomiting', 'abdominal pain', 'bowl obstruction', 'obstuction', 'small bowl'],
   'cholecystitis': ['gallbladder', 'biliary colic', 'cholangitis', 'ruq pain', 'right upper quadrant', 'cbd stone', 'fever', 'lfts', 'colecystitis', 'cholesystitis', 'gall bladder', 'gallblader', 'colangitis'],
@@ -2627,6 +2669,8 @@ const svg = (k, sw=2) =>
 const state = { stack:[], curCat:null, focusIdx:-1, results:[] };
 const catById = id => CATS.find(c => c.id === id);
 const dxById  = id => DX.find(d => d.id === id);
+/* A card lives in one home category (cat) and can also be listed in others (alsoCat) */
+const inCat   = (d, catId) => d.cat === catId || (d.alsoCat || []).includes(catId);
 
 const SPECIAL_SEARCH = [
   {
@@ -2902,7 +2946,7 @@ window.addEventListener('popstate', e => {
 (function buildGrid() {
   const grid = document.getElementById('catGrid');
   grid.innerHTML = CATS.map((c, i) => {
-    const n = DX.filter(d => d.cat === c.id).length;
+    const n = DX.filter(d => inCat(d, c.id)).length;
     const delay = (i * 0.15).toFixed(2) + 's';
     return `<div class="cat-tile" style="--cat-color:${c.color}" onclick="renderCategory('${c.id}')" role="button" tabindex="0" aria-label="${escHTML(c.label)}, ${n} diagnoses" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();renderCategory('${c.id}')}">
       <div class="cat-emoji-wrap">
@@ -2925,7 +2969,7 @@ function renderCategory(catId, push=true) {
   if (push) state.stack.push({type:'category', id:catId});
   commitRoute('cat/' + catId);
   const c   = catById(catId);
-  const dxs = DX.filter(d => d.cat === catId).sort((a,b)=>a.name.localeCompare(b.name));
+  const dxs = DX.filter(d => inCat(d, catId)).sort((a,b)=>a.name.localeCompare(b.name));
   let html = `<div class="cat-hero">
     <div class="cat-hero-emoji">${c.emoji}</div>
     <div>
@@ -2976,13 +3020,16 @@ function renderDx(dxId, push=true) {
   pushRecent(dxId);
   if (push) state.stack.push({type:'diagnosis', id:dxId});
   commitRoute('dx/' + dxId);
-  state.curCat = d.cat;
-  const c = catById(d.cat);
+  if (!inCat(d, state.curCat)) state.curCat = d.cat;   // keep the category it was opened from
+  const c = catById(state.curCat);
 
   // Verdict
   const hasIP = (d.ip && d.ip.length > 0) || (d.ipGroups && d.ipGroups.length > 0);
   let vCls, vIco, vTitle, vSub;
-  if (!hasIP) {
+  if (d.oou) {
+    vCls='oou-ok'; vIco='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+    vTitle=d.oou.title; vSub=d.oou.sub;
+  } else if (!hasIP) {
     vCls='obs-eligible'; vIco=svg('half',2);
     vTitle='Observation-Appropriate'; vSub='Listed criteria support observation placement.';
   } else if (d.alwaysIP) {
@@ -3016,6 +3063,17 @@ function renderDx(dxId, push=true) {
     html += `<div class="bgmc-alert">
       <div class="bgmc-alert-ico">${svg('shield')}</div>
       <div><span class="bgmc-label">BGMC</span>${escHTML(f)}</div>
+    </div>`;
+  });
+
+  // OOU placement lists (items are trusted HTML written in DX)
+  ((d.oou && d.oou.lists) || []).forEach(l => {
+    html += `<div class="crit-card ${l.tone}">
+      <div class="crit-header">
+        <div class="crit-title"><span class="crit-dot"></span>${l.label}</div>
+        <div class="crit-aux">${l.aux}</div>
+      </div>
+      <div class="crit-body"><ul class="crit-list">${l.items.map(i => `<li>${i}</li>`).join('')}</ul></div>
     </div>`;
   });
 
@@ -3364,7 +3422,7 @@ function showIDPrecautions(preFilter) {
       note:'Discontinue after 48 hrs resolution of loose stool (after Tx initiated + resolution of s/s for positive toxin).' },
     { name:'C-diff (Rule-Out)', type:'Contact', room:'rec', roomLabel:'\u26a0 Recommended',
       alias:'c diff cdiff c. difficile clostridioides difficile clostridium difficile toxin diarrhea rule out',
-      note:'Maintain precautions until result returns negative.' },
+      note:'Maintain precautions until result returns negative. Once negative, OOU is okay if continent of stool with their own bathroom setup.' },
     { name:'Metapneumovirus', type:'Contact', room:'rec', roomLabel:'\u26a0 Recommended',
       alias:'hmpv human metapneumovirus',
       note:'Private room preferred when available.' },
@@ -3752,7 +3810,8 @@ function showInfectionTree() {
           immunocompromised adult.</div>
         <div class="dtree-b warn" data-go="3"><strong>CULTURES PENDING \u2192</strong> a pending culture is not itself a policy trigger.
           Move to question 3, then sanity-check the empiric target: if you are deliberately covering for a carry-forward
-          organism, plan on a private room until the culture resolves.</div>
+          organism, plan on a private room until the culture resolves. <strong>Exception: C. diff pending = hold OOU
+          placement until it is ruled out.</strong></div>
         <div class="dtree-b" data-go="3"><strong>NO \u2192</strong> go to question 3.</div>
       </div>
     </div>
@@ -4324,7 +4383,7 @@ document.addEventListener('keydown', e => {
 ════════════════════════════════════════════════════════ */
 
 /* Single place to change the "Last update" date shown on the home screen */
-const LAST_UPDATE = '11.14.2026';
+const LAST_UPDATE = '12.21.2026';
 document.querySelectorAll('[data-last-update]').forEach(el => { el.textContent = LAST_UPDATE; });
 
 /* ── Toast ── */

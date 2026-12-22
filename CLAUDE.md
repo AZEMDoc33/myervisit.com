@@ -615,6 +615,7 @@ If edits to existing months are needed, use targeted `str_replace` on specific l
 - **Search:** `SEARCH_INDEX` is built once on first keystroke. Exact matching is unchanged; typo tolerance (`fuzzyHits`) only runs when nothing matches. Calculators are registered in `SPECIAL_SEARCH` from `CALCS` + `CALC_META`; a new calculator needs a `CALC_META` entry (category + aliases).
 - **Infection tree stepper:** each `.dtree-b` branch carries `data-go` = next question number, `result`, or `end`. Keep that attribute when editing branch wording.
 - **Blog images are WebP** (`images/*.webp`). Convert new artwork before adding it.
+- **OOU placement cards (12.21.2026):** a `DX` entry with an `oou:{title, sub, lists}` object shows a green verdict and bullet lists instead of inpatient criteria (see `infectious-diarrhea`, `chemo-precautions`). `alsoCat:['id']` lists one card under a second category; always filter with `inCat()`. `oou` text is not searched, so add terms to `SEARCH_ALIASES`.
 - **Integrity check before every push:** `node --check` each inline script, `</body>` and `</html>` exactly once.
 
 
