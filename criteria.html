@@ -1596,6 +1596,35 @@ body .prec-link-btn:active, body .dx-breadcrumb:active, body .calc-row:active, b
   .calc-overlay.closing .calc-sheet { animation-name: gwFadeOut; }
 }
 
+/* Home, v2.3: everything on one phone screen */
+#view-home { margin-top: -10px; }
+.hero { padding: 4px 4px 10px; }
+.hero h1 { min-height: 0; margin: 0; white-space: nowrap; font-size: clamp(28px, 8.4vw, 34px); }
+.quick-row { display: flex; gap: 8px; margin-bottom: 10px; }
+.quick-btn {
+  flex: 1; min-height: 46px; padding: 0 10px;
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  font-family: inherit; font-size: 14.5px; font-weight: 700; white-space: nowrap;
+  border-radius: var(--r-md); border: 1px solid; cursor: pointer; touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent; transition: transform 0.12s;
+}
+.quick-btn:active { transform: scale(0.965); }
+.q-oou { flex: 1.35; background: #FDEFD3; border-color: #E9CD93; color: #6B4806; }
+.q-iso { background: #E6EFFB; border-color: #BBD0EE; color: #1A4E8C; }
+html[data-theme="dark"] .q-oou { background: #3A2E16; border-color: #5E4A20; color: #F2CC7F; }
+html[data-theme="dark"] .q-iso { background: #1C2A3D; border-color: #30486A; color: #A8CBF7; }
+#view-home .search-wrap { margin-bottom: 14px; }
+#view-home .search-input::placeholder { color: var(--text-2); opacity: 1; }
+#pickRow { flex-wrap: nowrap; overflow-x: auto; margin: 0 -15px 10px; padding: 2px 15px; scrollbar-width: none; }
+#pickRow::-webkit-scrollbar { display: none; }
+#pickRow[hidden] { display: none; }
+#pickRow .chip { font-family: inherit; flex-shrink: 0; min-height: 38px; box-shadow: none; white-space: nowrap; }
+#view-home .section-label { margin: 0 0 7px 2px; letter-spacing: 0.06em; color: var(--text-2); }
+#view-home .cat-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+#view-home .cat-tile { min-height: 76px; padding: 8px 4px; gap: 4px; justify-content: center; box-shadow: var(--shadow-sm); }
+#view-home .cat-emoji { font-size: 25px; line-height: 1.15; animation: none; }
+#view-home .cat-name { font-size: clamp(11.5px, 3.3vw, 13px); line-height: 1.2; }
+
 /* 7 ─ New pieces: last update, favorites, calculators, toast action */
 .hero-updated {
   display: inline-flex; align-items: center; gap: 7px;
@@ -1714,9 +1743,7 @@ html[data-theme="dark"] .search-input { background: var(--surface); animation: n
   <!-- ══ HOME ══ -->
   <div class="view active" id="view-home">
     <section class="hero">
-      <h1 id="heroTitle"><span class="cursor"></span></h1>
-      <p>Instant admission criteria for the busy physician.</p>
-      <div class="hero-updated">Version <span data-app-version></span> · Updated <span data-last-update></span></div>
+      <h1>Obs or Inpatient?</h1>
     </section>
 
     <div class="search-wrap" id="searchWrap">
@@ -1726,7 +1753,7 @@ html[data-theme="dark"] .search-input { background: var(--surface); animation: n
         </svg>
       </div>
       <input class="search-input" id="searchInput" type="search"
-        placeholder="Search any diagnosis…"
+        placeholder="Search diagnosis or OOU rule"
         autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
         oninput="onSearch(this.value)"
         onkeydown="onSearchKey(event)">
@@ -1745,39 +1772,17 @@ html[data-theme="dark"] .search-input { background: var(--surface); animation: n
     <div id="searchPanel" hidden></div>
 
     <div id="browseArea">
-      <section class="recent-section" id="favSection" hidden>
-        <div class="section-label">
-          <span class="fav-lbl-star">★</span>
-          <span>Favorites</span>
-        </div>
-        <div class="chip-row" id="favChips"></div>
-      </section>
+      <div class="quick-row">
+        <button class="quick-btn q-oou" onclick="showOOU()"><span aria-hidden="true">⚠️</span>OOU Exclusions</button>
+        <button class="quick-btn q-iso" onclick="showIDPrecautions()"><span aria-hidden="true">🦠</span>Isolation</button>
+      </div>
 
-      <section class="recent-section" id="recentSection" hidden>
-        <div class="section-label">
-          <span class="live-dot"></span>
-          <span>Recently viewed</span>
-        </div>
-        <div class="chip-row" id="recentChips"></div>
-      </section>
+      <div class="chip-row" id="pickRow" hidden></div>
 
       <section>
         <div class="section-label">Browse by category</div>
         <div class="cat-grid" id="catGrid"></div>
       </section>
-
-      <button class="oou-access" onclick="showOOU()">
-        <div class="oou-access-ico">⚠️</div>
-        <div class="oou-access-txt">
-          <div class="oou-access-title">Not appropriate for OOU <span class="bgmc-label">BGMC</span></div>
-          <div class="oou-access-sub">BGMC-specific patient exclusions</div>
-        </div>
-        <div class="oou-access-arrow">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="9 18 15 12 9 6"/>
-          </svg>
-        </div>
-      </button>
 
       <!-- Save as App card -->
       <div class="install-card" id="installCard">
@@ -2659,33 +2664,6 @@ function toggleTheme() {
 })();
 
 /* ═══════════════════════════════════════════════════════
-   TYPEWRITER HERO
-════════════════════════════════════════════════════════ */
-(function typeHero() {
-  const el   = document.getElementById('heroTitle');
-  const text = 'Observation or Inpatient?';
-  let i = 0;
-  // Build cursor span separately so it stays at end
-  const cur = document.createElement('span');
-  cur.className = 'cursor';
-  el.appendChild(cur);
-
-  const timer = setInterval(() => {
-    cur.insertAdjacentText('beforebegin', text[i]);
-    i++;
-    if (i >= text.length) {
-      clearInterval(timer);
-      // Keep cursor blinking for a moment, then remove
-      setTimeout(() => {
-        cur.style.transition = 'opacity 0.5s';
-        cur.style.opacity = '0';
-        setTimeout(() => cur.remove(), 600);
-      }, 1800);
-    }
-  }, 55);
-})();
-
-/* ═══════════════════════════════════════════════════════
    RECENT (localStorage)
 ════════════════════════════════════════════════════════ */
 function getRecent() {
@@ -2697,20 +2675,16 @@ function pushRecent(id) {
   r.unshift(id); r = r.slice(0,5);
   try { localStorage.setItem('gw-recent', JSON.stringify(r)); } catch(e) {}
 }
-function renderRecent() {
-  const sec  = document.getElementById('recentSection');
-  const wrap = document.getElementById('recentChips');
-  const ids  = getRecent();
-  if (!ids.length) { sec.hidden = true; return; }
-  sec.hidden = false;
-  wrap.innerHTML = ids.map(id => {
-    const d = dxById(id); if (!d) return '';
-    const c = catById(d.cat);
-    return `<div class="chip" onclick="renderDx('${id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();renderDx('${id}')}">
-      <span class="chip-em">${c.emoji}</span>
-      <span>${escHTML(d.name)}</span>
-    </div>`;
-  }).join('');
+/* One line under search: favorites (starred) first, then the 2 most recent
+   cards that are not already favorites. Scrolls sideways if it runs long. */
+function renderPicks() {
+  const row  = document.getElementById('pickRow');
+  const favs = getFavs().filter(dxById);
+  const rec  = getRecent().filter(id => dxById(id) && !favs.includes(id)).slice(0, 2);
+  const chip = (id, fav) => { const d = dxById(id);
+    return `<button class="chip${fav ? ' fav-chip' : ''}" onclick="renderDx('${id}')">${fav ? '<span class="chip-star" aria-label="Favorite">★</span>' : `<span class="chip-em">${catById(d.cat).emoji}</span>`}<span>${escHTML(d.name)}</span></button>`; };
+  row.hidden = !(favs.length + rec.length);
+  row.innerHTML = favs.map(id => chip(id, true)).join('') + rec.map(id => chip(id, false)).join('');
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -2768,7 +2742,7 @@ function renderRoute(route) {
 function showHome() {
   state.stack = []; state.curCat = null;
   if (homeClear) { clearSearch(); homeClear = false; }
-  renderFavs(); renderRecent();
+  renderPicks();
   curRoute = '';
   showView('home');
 }
@@ -2837,18 +2811,12 @@ window.addEventListener('popstate', e => {
   const grid = document.getElementById('catGrid');
   grid.innerHTML = CATS.map((c, i) => {
     const n = DX.filter(d => inCat(d, c.id)).length;
-    const delay = (i * 0.15).toFixed(2) + 's';
     return `<div class="cat-tile" style="--cat-color:${c.color}" onclick="renderCategory('${c.id}')" role="button" tabindex="0" aria-label="${escHTML(c.label)}, ${n} diagnoses" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();renderCategory('${c.id}')}">
-      <div class="cat-emoji-wrap">
-        <span class="cat-emoji" style="animation-delay:${delay}">${c.emoji}</span>
-      </div>
-      <div class="cat-info">
-        <div class="cat-name">${escHTML(c.label)}</div>
-        <div class="cat-count">${n} dx</div>
-      </div>
+      <span class="cat-emoji">${c.emoji}</span>
+      <span class="cat-name">${escHTML(c.label)}</span>
     </div>`;
   }).join('');
-  renderRecent();
+  renderPicks();
 })();
 
 /* ═══════════════════════════════════════════════════════
@@ -4268,21 +4236,6 @@ function toggleFav(id) {
   }
   toast(on ? 'Added to favorites' : 'Removed from favorites');
 }
-function renderFavs() {
-  const sec  = document.getElementById('favSection');
-  const wrap = document.getElementById('favChips');
-  const list = getFavs().map(dxById).sort((a,b) => a.name.localeCompare(b.name));
-  if (!list.length) { sec.hidden = true; return; }
-  sec.hidden = false;
-  wrap.innerHTML = list.map(d => {
-    const c = catById(d.cat);
-    return `<div class="chip fav-chip" onclick="renderDx('${d.id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();renderDx('${d.id}')}">
-      <span class="chip-em">${c.emoji}</span>
-      <span>${escHTML(d.name)}</span>
-    </div>`;
-  }).join('');
-}
-
 /* ── Search index (built once, on the first keystroke) + typo tolerance ──
    Exact matching is unchanged. Only when NOTHING matches do we look for the
    closest spelling among diagnosis names and aliases, so normal searches do
@@ -4449,7 +4402,7 @@ function treeDraw() {
   lastDepth = d;
   const r = hashRoute();
   routeMemo[d] = r;
-  renderFavs();
+  renderPicks();
   if (r) renderRoute(r);
   if (history.state && history.state.calc && CALCS[history.state.calc]) openCalcUI(history.state.calc);
 })();
