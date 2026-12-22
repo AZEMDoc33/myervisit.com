@@ -3295,7 +3295,7 @@ function showIDPrecautions(preFilter) {
   const RESP_PRIV = [
     { name:'RSV', type:'Contact + Droplet', room:'rec', roomLabel:'\u26a0 Recommended*',
       alias:'rsv respiratory syncytial virus bronchiolitis',
-      note:'Standard precautions if immunocompetent adult. *Required if immunocompromised or young children.' },
+      note:'Not appropriate for the OOU. Needs a private room.' },
     { name:'Influenza A/B', type:'Droplet', room:'rec', roomLabel:'\u26a0 Recommended',
       alias:'flu influenza a b grippe',
       note:'Standard surgical mask for HCW within 6 ft.' },
@@ -3307,7 +3307,7 @@ function showIDPrecautions(preFilter) {
       note:'Private room preferred when available.' },
     { name:'C-diff (Confirmed)', type:'Contact', room:'rec', roomLabel:'\u26a0 Recommended',
       alias:'c diff cdiff c. difficile clostridioides difficile clostridium difficile toxin diarrhea',
-      note:'Discontinue after 48 hrs resolution of loose stool (after Tx initiated + resolution of s/s for positive toxin).' },
+      note:'Okay for the OOU once treatment has started AND there has been no loose stool for 48 hours. Go by symptoms, not days of medication or a repeat test (C. diff tests can stay positive for 6 weeks or longer). If loose stool returns, precautions restart.' },
     { name:'C-diff (Rule-Out)', type:'Contact', room:'rec', roomLabel:'\u26a0 Recommended',
       alias:'c diff cdiff c. difficile clostridioides difficile clostridium difficile toxin diarrhea rule out',
       note:'Maintain precautions until result returns negative. Once negative, OOU is okay if continent of stool with their own bathroom setup.' },
@@ -3359,7 +3359,7 @@ function showIDPrecautions(preFilter) {
 
   /* One line per organism; tap to open the detail. The group it sits in is the answer. */
   const HINT = {
-    'MRSA':'e.g., draining wound', 'VRE':'transplant exception', 'C-diff (Rule-Out)':'until negative',
+    'MRSA':'e.g., draining wound', 'VRE':'transplant exception', 'C-diff (Rule-Out)':'until negative', 'C-diff (Confirmed)':'until 48 h without loose stool',
     'Cellulitis (Hx MRSA)':'no draining wound',
     'Prior Positive Blood Culture (previous encounter)':'unless 1 of the 6'
   };
@@ -3646,8 +3646,7 @@ function showInfectionTree() {
       <div class="dtree-branches">
         <div class="dtree-b ip" data-go="end"><strong>YES \u2192 private room required, NOT OOU.</strong> The OOU is semi-private with a
           shared bathroom, so any active precautions requirement is a hard eligibility gate. Common ones: ESBL UTI growing now,
-          active C. diff, an abscess or wound that cannot be contained, untreated Group A strep pharyngitis, COVID, RSV in an
-          immunocompromised adult.</div>
+          active C. diff, an abscess or wound that cannot be contained, untreated Group A strep pharyngitis, COVID, RSV.</div>
         <div class="dtree-b warn" data-go="3"><strong>CULTURES PENDING \u2192</strong> a pending culture is not itself a policy trigger.
           Move to question 3, then sanity-check the empiric target: if you are deliberately covering for a carry-forward
           organism, plan on a private room until the culture resolves. <strong>Exception: C. diff pending = hold OOU
